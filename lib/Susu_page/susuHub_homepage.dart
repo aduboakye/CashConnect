@@ -41,22 +41,22 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                 ),
               ),
             ),
-            IconButton(
-              onPressed: () {},
-              icon: Icon(Icons.notifications_outlined, size: 30),
-            ),
-            Container(
-              width: 32,
-              height: 45,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: Color(0xFFFFFFFF),
-              ),
-              child: Image.asset('images/Button.png'),
-            ),
           ],
         ),
         centerTitle: false,
+        actions: [ IconButton(
+          onPressed: () {},
+          icon: Icon(Icons.notifications_outlined, size: 30),
+        ),
+          Container(
+            width: 32,
+            height: 45,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: Color(0xFFFFFFFF),
+            ),
+            child: Image.asset('images/Button.png'),
+          ),],
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20),
@@ -1015,38 +1015,6 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                           ],
                         ),
                       ),
-                    ),
-                    SizedBox(height: 12),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Round 5 opens in 12 days',
-                          style: GoogleFonts.hankenGrotesk(
-                            color: Color(0xFF3C4A3D),
-                            fontSize: 11,
-                          ),
-                        ),
-                        Container(
-                          child: Row(
-                            children: [
-                              Text(
-                                'View Group Ledger',
-                                style: GoogleFonts.hankenGrotesk(
-                                  color: Color(0xFF006D33),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              Icon(
-                                Icons.arrow_forward,
-                                color: Color(0xFF006D33),
-                                size: 15,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ],
                 ),
