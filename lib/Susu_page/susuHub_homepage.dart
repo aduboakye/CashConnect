@@ -17,7 +17,6 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
       appBar: AppBar(
         title: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
-          //mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Text(
               'CashPay ',
@@ -171,7 +170,6 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                                 color: Color(0xFF00D66B),
                               ),
                             ),
-                            //
                           ],
                         ),
                       ),
@@ -1168,7 +1166,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Icon(
-                              Icons.account_balance_wallet,
+                              Icons.payments_rounded,
                               color: Color(0xFF006D33),
                             ),
                           ),
@@ -1187,12 +1185,11 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                                   style: GoogleFonts.hankenGrotesk(
                                     color: Color(0xFF006D33),
                                     fontSize: 12,
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ],
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1221,7 +1218,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                             ),
                           ),
                         ),
-                        SizedBox(height: 4,),
+                        SizedBox(height: 4),
                         ListTile(
                           leading: Container(
                             width: 36,
@@ -1235,16 +1232,27 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                               color: Color(0xFF1F1C00),
                             ),
                           ),
-                          title: Text('Round 1 Payout disbursed to Elena R.',
-                            style: GoogleFonts.hankenGrotesk(
-                              color: Color(0xFF1A1C1C),
-                              fontSize: 12,
+                          title: Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: 'Round 1 Payout disbursed to ',
+                                  style: GoogleFonts.hankenGrotesk(
+                                    color: Color(0xFF1A1C1C),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: 'Elena R',
+                                  style: GoogleFonts.hankenGrotesk(
+                                    color: Color(0xFF1A1C1C),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                           ),
-
-
                           subtitle: Text(
                             '6Yesterday • Completed',
                             style: GoogleFonts.jetBrainsMono(
@@ -1260,51 +1268,87 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                             ),
                           ),
                         ),
-                        SizedBox(height: 4,),
+                        SizedBox(height: 4),
                         ListTile(
                           leading: Container(
                             width: 36,
                             height: 36,
                             decoration: BoxDecoration(
-                              color: Color(0xFFFAE500),
+                              color: Color(0xFFE8E8E8),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: Icon(
-                              Icons.savings,
-                              color: Color(0xFF1F1C00),
+                            child: Icon(Icons.email, color: Color(0xFF1F1C00)),
+                          ),
+                          title: Expanded(
+                            child: Text(
+                              'Sarah Jenkins invited you to Tahoe Susu Pool ⛷️',
+                              style: GoogleFonts.hankenGrotesk(
+                                color: Color(0xFF1A1C1C),
+                                fontSize: 12,
+                              ),
                             ),
                           ),
-                          title: Text('Round 1 Payout disbursed to Elena R.',
-                            style: GoogleFonts.hankenGrotesk(
-                              color: Color(0xFF1A1C1C),
-                              fontSize: 12,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-
 
                           subtitle: Text(
-                            '6Yesterday • Completed',
+                            r'$200/hand • 6 rounds',
                             style: GoogleFonts.jetBrainsMono(
                               color: Color(0xFF3C4A3D),
                               fontSize: 11,
                             ),
                           ),
-                          trailing: Text(
-                            r'+$250.00',
-                            style: GoogleFonts.hankenGrotesk(
-                              color: Color(0xFF1A1C1C),
-                              fontSize: 12,
+                          trailing: TextButton.icon(
+                            onPressed: () {},
+                            style: TextButton.styleFrom(
+                              backgroundColor: Color(0xFFE2E2E2),
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              minimumSize: Size.zero,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 3,
+                                vertical: 3,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+
+                            label: Text(
+                              'Accept',
+                              style: GoogleFonts.hankenGrotesk(
+                                color: Color(0xFF1A1C1C),
+                                fontSize: 11,
+                              ),
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
-
                 ],
               ),
+              SizedBox(height: 24),
+              Align(
+                alignment: Alignment.center,
+                child: TextButton.icon(
+                  onPressed: () {},
+                  style: TextButton.styleFrom(
+                    //backgroundColor: Color(0xFFE2E2E2),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    minimumSize: Size.zero,
+                    padding: EdgeInsets.symmetric(horizontal: 3, vertical: 3),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  icon: Icon(Icons.shield, color: Color(0xFF006D33)),
+                  label: Text(
+                    'FDIC-insured Escrow • 256-bit Bank-grade Encryption',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF1A1C1C),
+                      fontSize: 11,
+                    ),
+                  ),
+                ),
+              )
             ],
           ),
         ),
