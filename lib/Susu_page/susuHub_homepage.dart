@@ -858,6 +858,13 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                 decoration: BoxDecoration(
                   color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(8),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Color(0xFF3C4A3D),
+                      blurRadius: 12,
+                      offset: Offset(0, 4),
+                    ),
+                  ],
                 ),
                 child: Column(
                   children: [
@@ -952,6 +959,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                       decoration: BoxDecoration(
                         color: Color(0xFFF3F3F4),
                         borderRadius: BorderRadius.circular(4),
+
                       ),
                       child: IntrinsicHeight(
                         child: Row(
@@ -1008,41 +1016,42 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                         ),
                       ),
                     ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Round 5 opens in 12 days',
-                    style: GoogleFonts.hankenGrotesk(
-                      color: Color(0xFF3C4A3D),
-                      fontSize: 11,
-                    ),
-                  ),
-                  Container(
-                    child: Row(
+                    SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'View Group Ledger',
+                          'Round 5 opens in 12 days',
                           style: GoogleFonts.hankenGrotesk(
-                            color: Color(0xFF006D33),
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF3C4A3D),
+                            fontSize: 11,
                           ),
                         ),
-                        Icon(
-                          Icons.arrow_forward,
-                          color: Color(0xFF006D33),
-                          size: 15,
+                        Container(
+                          child: Row(
+                            children: [
+                              Text(
+                                'View Group Ledger',
+                                style: GoogleFonts.hankenGrotesk(
+                                  color: Color(0xFF006D33),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Icon(
+                                Icons.arrow_forward,
+                                color: Color(0xFF006D33),
+                                size: 15,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+
               SizedBox(height: 12),
               Container(
                 padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
