@@ -1,6 +1,8 @@
 //import 'package:cashconnect_fanancial_suite/TransferPage/multiple_transfer.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/add_BatchTransfer.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/confirm_multipleTransfer.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/customMultiple_payment.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/multiple_splitpayment.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -13,6 +15,51 @@ class MultipleTransfer extends StatefulWidget {
 }
 
 class _MultipleTransferState extends State<MultipleTransfer> {
+  List<String> amoutdecision = ['Custom amount', 'Equal Spilt'];
+  int selection = 0;
+
+  Widget decison() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: List.generate(amoutdecision.length, (index) {
+        final bool isSelected = selection == index;
+        return TextButton(
+          onPressed: () {
+            setState(() {
+              selection = index;
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => index == 0
+                        ? MultipleSplitpayment()
+                        : CustommultiplePayment(),
+                  ),
+              );
+            });
+          },
+          style: TextButton.styleFrom(
+            backgroundColor: isSelected
+                ? const Color(0xFFFFFFFF)
+                : const Color(0xFFEEEEEE),
+            foregroundColor: isSelected
+                ? Color(0xFF1A1C1C)
+                : const Color(0xFF5E5E5E),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          child: Text(
+            amoutdecision[index],
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
   bool isEnable = false;
   Widget addmembers({
     required String image,
@@ -135,10 +182,15 @@ class _MultipleTransferState extends State<MultipleTransfer> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context)=> AddBatchtransfer()));
-
-        }, icon: Icon(Icons.arrow_back)),
+        leading: IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => AddBatchtransfer()),
+            );
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
         title: Text(
           'Send to Multiple',
           style: GoogleFonts.hankenGrotesk(
@@ -150,8 +202,7 @@ class _MultipleTransferState extends State<MultipleTransfer> {
         centerTitle: true,
       ),
 
-
-          body: SafeArea(
+      body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
             padding: EdgeInsetsGeometry.symmetric(horizontal: 16, vertical: 16),
@@ -221,54 +272,7 @@ class _MultipleTransferState extends State<MultipleTransfer> {
                     borderRadius: BorderRadius.circular(12),
                     color: Color(0xFFEEEEEE),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Container(
-                          width: 175,
-                          height: 32,
-                          //padding: EdgeInsets.symmetric(vertical: 8),
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFFFFFF),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Custom Amounts',
-                              style: GoogleFonts.hankenGrotesk(
-                                color: Color(0XFF1A1C1C),
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 5),
-                      Expanded(
-                        child: Container(
-                          width: 175,
-                          height: 32,
-                          //padding: EdgeInsets.symmetric(vertical: 8),
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFFFFFF),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              'Equal Split',
-                              style: GoogleFonts.hankenGrotesk(
-                                color: Color(0XFF1A1C1C),
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  child: decison(),
                 ),
                 SizedBox(height: 16),
                 Container(
@@ -576,15 +580,20 @@ class _MultipleTransferState extends State<MultipleTransfer> {
                     ],
                   ),
                 ),
-                SizedBox(height: 16,),
+                SizedBox(height: 16),
                 SafeArea(
                   child: Padding(
                     padding: EdgeInsets.all(16),
                     child: ElevatedButton.icon(
                       onPressed: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=>ConfirmMultipletransfer()));
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ConfirmMultipletransfer(),
+                          ),
+                        );
                       },
-                      icon: Icon(Icons.arrow_forward,color: Colors.black,),
+                      icon: Icon(Icons.arrow_forward, color: Colors.black),
                       iconAlignment: IconAlignment.end,
                       style: ElevatedButton.styleFrom(
                         fixedSize: Size(350, 56),
@@ -595,10 +604,7 @@ class _MultipleTransferState extends State<MultipleTransfer> {
                       ),
                       label: Text(
                         'Send \$355.00 to 3 People',
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 16,
-                        ),
+                        style: TextStyle(color: Colors.black, fontSize: 16),
                       ),
                     ),
                   ),

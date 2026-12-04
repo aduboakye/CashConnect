@@ -1,3 +1,5 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/customMultiple_payment.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -47,7 +49,7 @@ Widget keypad() {
   );
 }
 
-List<String> textamountdecision = ['Equal Split', 'Custom Amounts'];
+List<String> textamountdecision = ['Custom Amounts','Equal Split'];
 List<String> amount = [r'+$50', '+\$100', '+\$250', 'Clear'];
 Widget amountreceiver({
   required String image,
@@ -148,6 +150,14 @@ class _MultipleSplitpaymentState extends State<MultipleSplitpayment> {
           onPressed: () {
             setState(() {
               selecteddecision = index;
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => index ==0
+                      ?MultipleSplitpayment()
+                  : CustommultiplePayment()
+                ),
+              );
             });
           },
           style: TextButton.styleFrom(
@@ -180,7 +190,14 @@ class _MultipleSplitpaymentState extends State<MultipleSplitpayment> {
         leading: Row(
           children: [
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Cashpaytransferdashboard(),
+                  ),
+                );
+              },
               icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
             ),
             Text(
@@ -665,7 +682,7 @@ class _MultipleSplitpaymentState extends State<MultipleSplitpayment> {
                       style: GoogleFonts.hankenGrotesk(
                         color: Color(0xFF1F1C00),
                         fontSize: 20,
-                        fontWeight: FontWeight.bold
+                        fontWeight: FontWeight.bold,
                       ),
                       maxLines: 1,
                     ),

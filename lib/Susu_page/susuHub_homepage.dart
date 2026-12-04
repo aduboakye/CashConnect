@@ -309,7 +309,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                 ),
               ),
               SizedBox(height: 24),
-              Row(
+              Row( 
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(

@@ -1,3 +1,5 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/multiple_splitpayment.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -873,7 +875,7 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(height: 5,),
+                                  SizedBox(height: 5),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
 
@@ -891,10 +893,10 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(height: 10,)
+                                  SizedBox(height: 10),
                                 ],
                               ),
-                            )
+                            ),
                           ],
                         ),
                       ),
@@ -1045,13 +1047,13 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
     );
   }
 
-  List<String> textamountdecision = ['Equal Split', 'Custom Amounts'];
+  List<String> textamountdecision = ['Custom Amounts', 'Equal Split'];
   final List<IconData> iconamount = [Icons.balance, Icons.tune];
 
   int selecteddecision = 0;
   Widget amountrdecision() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: List.generate(textamountdecision.length, (index) {
         final bool isSelected = selecteddecision == index;
 
@@ -1059,6 +1061,14 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
           onPressed: () {
             setState(() {
               selecteddecision = index;
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => index == 0
+                      ? CustommultiplePayment()
+                      : MultipleSplitpayment(),
+                ),
+              );
             });
           },
           style: TextButton.styleFrom(
@@ -1097,7 +1107,17 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Cashpaytransferdashboard(),
+                    ),
+                  );
+                },
+                child: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
+              ),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
