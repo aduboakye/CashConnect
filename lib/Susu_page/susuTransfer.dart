@@ -9,6 +9,47 @@ class Susutransfer extends StatefulWidget {
 }
 
 class _SusuContributionpageState extends State<Susutransfer> {
+  List<String> subamount = [
+    r'$50',
+    r'$100',
+    '\$200•\nFair\nShare',
+    '\$600•\nPool\nRemainder',
+  ];
+  Widget amount() {
+    return Row(
+      children: List.generate(subamount.length, (index) {
+        final number = subamount[index];
+
+        return Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: TextButton(
+              onPressed: () {},
+              style: TextButton.styleFrom(
+                minimumSize: Size.zero,
+                padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                backgroundColor: index == 2
+                    ? const Color(0xFF63FF94)
+                    : const Color(0xFFEEEEEE),
+              ),
+              child: Text(
+                number,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.jetBrainsMono(
+                  color: const Color(0xFF1A1C1C),
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -152,7 +193,8 @@ class _SusuContributionpageState extends State<Susutransfer> {
                                   ],
                                 ),
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       r'Target $1,800.00 • $600.00 left',
@@ -166,7 +208,7 @@ class _SusuContributionpageState extends State<Susutransfer> {
                                       style: GoogleFonts.hankenGrotesk(
                                         color: Color(0xFF3C4A3D),
                                         fontSize: 12,
-                                        fontWeight: FontWeight.bold
+                                        fontWeight: FontWeight.bold,
                                       ),
                                     ),
                                   ],
@@ -176,7 +218,7 @@ class _SusuContributionpageState extends State<Susutransfer> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 7,),
+                      SizedBox(height: 7),
                       LinearProgressIndicator(
                         value: 0.6,
                         color: Color(0xFF00D66B),
@@ -184,58 +226,213 @@ class _SusuContributionpageState extends State<Susutransfer> {
                         minHeight: 5,
                         borderRadius: BorderRadiusGeometry.circular(12),
                       ),
-                      SizedBox(height: 7,),
-                     Row(
-                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                       children: [
-                         Container(
-                           padding: EdgeInsets.symmetric(horizontal: 8),
-                           decoration: BoxDecoration(
-                             color: Color(0xFFE1E0E0),
-                             borderRadius: BorderRadius.circular(12),
-                           ),
-                           child: Row(
-                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                             children: [
-                               Icon(Icons.star_border_purple500_outlined,size: 16, color: Color(0xFF695F00), ),
-                               const SizedBox(width: 4),
+                      SizedBox(height: 7),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE1E0E0),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Icon(
+                                  Icons.star_border_purple500_outlined,
+                                  size: 16,
+                                  color: Color(0xFF695F00),
+                                ),
+                                const SizedBox(width: 4),
 
-                               Text(
-                                 r'Suggested: $200.00',
-                                 style: GoogleFonts.hankenGrotesk(
-                                   color: Color(0xFF3C4A3D),
-                                   fontSize: 12,
-                                 ),
-                               ),
-                             ],
-                           ),
-                         ),
-                         Container(
-                           padding: EdgeInsets.symmetric(horizontal: 8),
-                           decoration: BoxDecoration(
-                             color: Color(0xFFE1E0E0),
-                             borderRadius: BorderRadius.circular(12),
-                           ),
-                           child: Row(
-                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                             children: [
-                               Icon(Icons.account_balance_wallet, color: Color(0xFF006D33), size: 16),
-                               const SizedBox(width: 4),
+                                Text(
+                                  r'Suggested: $200.00',
+                                  style: GoogleFonts.hankenGrotesk(
+                                    color: Color(0xFF3C4A3D),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 8),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE1E0E0),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Icon(
+                                  Icons.account_balance_wallet,
+                                  color: Color(0xFF006D33),
+                                  size: 16,
+                                ),
+                                const SizedBox(width: 4),
 
-                               Text(
-                                 r'Available: $4,250.00',
-                                 style: GoogleFonts.hankenGrotesk(
-                                   color: Color(0xFF3C4A3D),
-                                   fontSize: 12,
-                                 ),
-                               ),
-                             ],
-                           ),
-                         ),
-                       ],
-                     )
+                                Text(
+                                  r'Available: $4,250.00',
+                                  style: GoogleFonts.hankenGrotesk(
+                                    color: Color(0xFF3C4A3D),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     ],
                   ),
+                ),
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                child: Column(
+                  children: [
+                    Text(
+                      'YOU ARE SENDING',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF3C4A3D),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Center(
+                      child: SizedBox(
+                        width: 180,
+                        child: TextField(
+                          textAlign: TextAlign.start,
+                          textAlignVertical: TextAlignVertical.center,
+                          style: GoogleFonts.hankenGrotesk(
+                            color: const Color(0xFF1A1C1C),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 48,
+                          ),
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            isDense: true,
+                            contentPadding: EdgeInsets.zero,
+                            prefixIconConstraints: const BoxConstraints(
+                              minWidth: 40,
+                              minHeight: 48,
+                            ),
+                            prefixIcon: const Icon(
+                              Icons.attach_money,
+                              color: Color(0xFF006D33),
+                              size: 40,
+                            ),
+                            hintText: '0.00',
+                            hintStyle: GoogleFonts.hankenGrotesk(
+                              color: const Color(0xFF1A1C1C),
+                              fontWeight: FontWeight.bold,
+                              fontSize: 48,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Container(
+                      width: 300,
+                      height: 28,
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFE1E0E0),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.circle,
+                            color: Color(0xFF006D33),
+                            size: 10,
+                          ),
+                          const SizedBox(width: 4),
+
+                          Text(
+                            r'Zero fee • Instant settlement',
+                            style: GoogleFonts.jetBrainsMono(
+                              color: Color(0xFF3C4A3D),
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 4),
+                    amount(),
+                  ],
+                ),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: Color(0xFFF3F3F4),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: Color(0xFFE8E8E8),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.account_balance,
+                        color: Color(0xFF1A1C1C),
+                      ),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Chase Premier Checking (•••• 4921)',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: Color(0xFF1A1C1C),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          r'Direct debit • Balance $4,250.00',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: Color(0xFF3C4A3D),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                    TextButton.icon(
+                      onPressed: () {},
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.symmetric(horizontal: 5,vertical: 5),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        backgroundColor: const Color(0xFFEEEEEE),
+                      ),
+                      icon: Icon(Icons.keyboard_arrow_down),
+                      iconAlignment: IconAlignment.end,
+                      label: Text(
+                        'Change',
+
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.jetBrainsMono(
+                          color: const Color(0xFF1A1C1C),
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
