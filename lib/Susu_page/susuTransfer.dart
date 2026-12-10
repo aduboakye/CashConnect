@@ -9,6 +9,52 @@ class Susutransfer extends StatefulWidget {
 }
 
 class _SusuContributionpageState extends State<Susutransfer> {
+  List<String> keypadkeys = [
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '9',
+    '0',
+    '.',
+    '⌫',
+  ];
+  Widget keypad() {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      itemCount: keypadkeys.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        mainAxisExtent: 60,
+      ),
+      itemBuilder: (context, index) {
+        final key = keypadkeys[index];
+        return TextButton(
+          onPressed: () {
+            debugPrint('key is press : $key');
+          },
+          style: TextButton.styleFrom(
+            backgroundColor: const Color(0xFFFFFFFF),
+            foregroundColor: const Color(0xFF1A1C1C),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          child: Text(
+            key,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+          ),
+        );
+      },
+    );
+  }
+
   List<String> subamount = [
     r'$50',
     r'$100',
@@ -412,7 +458,10 @@ class _SusuContributionpageState extends State<Susutransfer> {
                     TextButton.icon(
                       onPressed: () {},
                       style: TextButton.styleFrom(
-                        padding: EdgeInsets.symmetric(horizontal: 5,vertical: 5),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 5,
+                          vertical: 5,
+                        ),
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         shape: RoundedRectangleBorder(
@@ -433,6 +482,68 @@ class _SusuContributionpageState extends State<Susutransfer> {
                       ),
                     ),
                   ],
+                ),
+              ),
+              SizedBox(height: 12),
+              keypad(),
+              SizedBox(height: 10),
+
+              SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: ElevatedButton.icon(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.arrow_forward,
+                            color: Colors.black,
+                          ),
+                          iconAlignment: IconAlignment.end,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFFAE500),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          label: const Text(
+                            'Review Contribution',
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton.icon(
+                        onPressed: () {},
+                        style: TextButton.styleFrom(
+                          minimumSize: Size.zero,
+                          padding: EdgeInsets.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        icon: const Icon(
+                          Icons.verified_user,
+                          color: Color(0xFF006D33),
+                          size: 18,
+                        ),
+                        label: const Text(
+                          '256-Bit Bank-Grade Encryption • FDIC Insured',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Color(0xFF5E5E5E),
+                            fontSize: 11,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
