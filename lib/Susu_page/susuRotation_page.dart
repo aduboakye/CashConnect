@@ -9,6 +9,39 @@ class SusurotationPage extends StatefulWidget {
 }
 
 class _SusurotationPageState extends State<SusurotationPage> {
+  int Selectedindex = 0;
+  List<String> option = ['All 5 Rounds (Active)', 'Upcoming Only', 'My Turn'];
+  Widget decision() {
+    return Wrap(
+      spacing: 8, // Space between buttons.
+      runSpacing: 8, // Space between lines.
+      children: List.generate(option.length, (index) {
+        final options = option[index];
+        final bool isSelected = Selectedindex == index;
+
+        return TextButton(
+          onPressed: () {
+            setState(() {
+              Selectedindex = index;
+            });
+          },
+          style: TextButton.styleFrom(
+            backgroundColor: isSelected
+                ? const Color(0xFF1A1C1C)
+                : const Color(0xFFE8E8E8),
+            foregroundColor: isSelected
+                ? const Color(0xFFF9F9F9)
+                : const Color(0xFF3C4A3D),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          child: Text(options, style: GoogleFonts.hankenGrotesk(fontSize: 12)),
+        );
+      }),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -60,6 +93,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
         padding: EdgeInsets.symmetric(horizontal: 20),
         child: SingleChildScrollView(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -69,7 +103,6 @@ class _SusurotationPageState extends State<SusurotationPage> {
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -102,7 +135,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Icon(
                                 Icons.circle,
@@ -152,11 +185,8 @@ class _SusurotationPageState extends State<SusurotationPage> {
                       ],
                     ),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 8,vertical: 8),
-                      decoration: BoxDecoration(
-                        color: Color(0x4DE2E2E2),
-
-                      ),
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                      decoration: BoxDecoration(color: Color(0x4DE2E2E2)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -190,11 +220,10 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
-                              SizedBox(width: 30,),
+                              SizedBox(width: 30),
                               Align(
                                 alignment: Alignment.center,
                                 child: Row(
-
                                   children: [
                                     ClipOval(
                                       child: Image.asset(
@@ -204,7 +233,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                         fit: BoxFit.cover,
                                       ),
                                     ),
-                                    SizedBox(width: 3,),
+                                    SizedBox(width: 3),
 
                                     Text(
                                       'Sarah J. (#2)',
@@ -229,9 +258,425 @@ class _SusurotationPageState extends State<SusurotationPage> {
                           ),
                         ],
                       ),
-                    )
+                    ),
+                    SizedBox(height: 6),
+                    TextButton.icon(
+                      onPressed: () {},
+                      style: TextButton.styleFrom(
+                        minimumSize: Size.zero,
+                        padding: EdgeInsets.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      icon: const Icon(
+                        Icons.verified_user,
+                        color: Color(0xFF63FF94),
+                        size: 18,
+                      ),
+                      label: Text(
+                        'Smart Escrow Locked • Partner Bank FDIC Insured',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFFF0F1F1),
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
+              ),
+              SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.event_repeat_outlined,
+                          color: Color(0xFF3C4A3D),
+                          size: 15,
+                        ),
+                        SizedBox(width: 3),
+                        Text(
+                          'Every 2nd Friday Disbursal',
+                          style: GoogleFonts.jetBrainsMono(
+                            color: Color(0xFF3C4A3D),
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  Text(
+                    '100% On-Track',
+                    style: GoogleFonts.jetBrainsMono(
+                      color: Color(0xFF006D33),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+              decision(),
+              SizedBox(height: 10),
+              Column(
+                children: [
+                  // ---------------- ROUND 1 ----------------
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF006D33),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(
+                                Icons.check,
+                                color: Color(0xFFFFFFFF),
+                              ),
+                            ),
+                            Expanded(
+                              child: VerticalDivider(
+                                width: 20,
+                                thickness: 1,
+                                color: Color(0xFF3C4A3D),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(width: 5),
+                        Padding(
+                          padding: EdgeInsets.only(bottom: 8.0),
+                          child: Container(
+                            width: 320,
+                            padding: EdgeInsets.symmetric(
+                              vertical: 12,
+                              horizontal: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFF3F3F4),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Column(
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'Nov 08, 2024',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Color(0xABE2E2E2),
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            Icons.circle,
+                                            color: Color(0xFF006D33),
+                                            size: 10,
+                                          ),
+                                          Text(
+                                            'Disbursed',
+                                            style: GoogleFonts.hankenGrotesk(
+                                              color: Color(0xFF3C4A3D),
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 4),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.asset('images/border.png'),
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              'Elena Rodriguez',
+                                              style: GoogleFonts.hankenGrotesk(
+                                                color: Color(0xFF1A1C1C),
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            Icon(
+                                              Icons.verified,
+                                              color: Color(0xFF006D33),
+                                              size: 10,
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          'Hand #1 • Round\nComplete',
+                                          style: GoogleFonts.jetBrainsMono(
+                                            color: Color(0xFF3C4A3D),
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '\$2,500.00',
+                                          style: GoogleFonts.hankenGrotesk(
+                                            color: Color(0xFF1A1C1C),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        Text(
+                                          'Settled 100%',
+                                          style: GoogleFonts.jetBrainsMono(
+                                            color: Color(0xFF006D33),
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Column(
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF00D66B),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  '2',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFF005627),
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(                                // 3. line under the "2" box
+                              child: VerticalDivider(
+                                width: 20,
+                                thickness: 1,
+                                color: Color(0xFF3C4A3D),
+                              ),
+                            ),
+
+                          ],
+                        ),
+                        SizedBox(width: 5),
+                        Container(
+                          width: 320,
+                          padding: EdgeInsets.symmetric(
+                            vertical: 12,
+                            horizontal: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFF3F3F4),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  TextButton.icon(
+                                    onPressed: () {},
+                                    style: TextButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      backgroundColor: Color(0xFF63FF94),
+                                    ),
+                                    icon: Icon(
+                                      Icons.circle,
+                                      color: Color(0xFF006D33),
+                                      size: 10,
+                                    ),
+                                    label: Text(
+                                      'COLLECTING NOW',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF005225),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    'Payout Nov 22,\n2024',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 4),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(12),
+                                    child: Image.asset('images/border.png'),
+                                  ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'Elena Rodriguez',
+                                            style: GoogleFonts.hankenGrotesk(
+                                              color: Color(0xFF1A1C1C),
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          Icon(
+                                            Icons.verified,
+                                            color: Color(0xFF006D33),
+                                            size: 10,
+                                          ),
+                                        ],
+                                      ),
+                                      Text(
+                                        'Hand #1 • Round\nComplete',
+                                        style: GoogleFonts.jetBrainsMono(
+                                          color: Color(0xFF3C4A3D),
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '\$2,500.00',
+                                        style: GoogleFonts.hankenGrotesk(
+                                          color: Color(0xFF1A1C1C),
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Text(
+                                        'Ready in 4 days',
+                                        style: GoogleFonts.jetBrainsMono(
+                                          color: Color(0xFF006D33),
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 4),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Escrow Vault: 4 of 5\nContributed',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                  Text(
+                                    '\$2,000 /\n\$2,500',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 4),
+                              LinearProgressIndicator(
+                                value: 0.8,
+                                color: Color(0xFF006D33),
+                                backgroundColor: Color(0xFFE8E8E8),
+                                minHeight: 9,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              SizedBox(height: 4),
+
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      'Auto-debit locked',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 2),
+                                  Expanded(
+                                    child: Text(
+                                      '1 member pending debit',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
