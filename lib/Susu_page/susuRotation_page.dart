@@ -321,7 +321,6 @@ class _SusurotationPageState extends State<SusurotationPage> {
               Center(child: decision()),
               SizedBox(height: 10),
               Column(
-
                 children: [
                   // ---------------- ROUND 1 ----------------
                   IntrinsicHeight(
@@ -657,7 +656,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                 Expanded(
                                   child: Row(
                                     mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                     children: [
                                       Expanded(
                                         child: Text(
@@ -681,7 +680,6 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                     ],
                                   ),
                                 ),
-
                               ],
                             ),
                           ),
@@ -725,8 +723,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                         ),
                         SizedBox(width: 5),
                         Padding(
-
-                          padding: const EdgeInsets.only( bottom: 8.0),
+                          padding: const EdgeInsets.only(bottom: 8.0),
                           child: Container(
                             width: 320,
                             padding: EdgeInsets.symmetric(
@@ -829,10 +826,11 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                               ),
                                               child: Text(
                                                 'OWNER',
-                                                style: GoogleFonts.jetBrainsMono(
-                                                  color: Color(0xFF3C4A3D),
-                                                  fontSize: 10,
-                                                ),
+                                                style:
+                                                    GoogleFonts.jetBrainsMono(
+                                                      color: Color(0xFF3C4A3D),
+                                                      fontSize: 10,
+                                                    ),
                                               ),
                                             ),
                                           ],
@@ -881,30 +879,39 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                   ),
                                   child: Row(
                                     children: [
-                                     Expanded(
-                                       child: Container(
-                                         child: Row(
-                                           children: [
-                                             Icon(Icons.account_balance),
-                                             SizedBox(width: 5,),
-                                             Expanded(
-                                               child: Text(
-                                                 'Default: Wells Fargo Checking (..8821)',
-                                                 style: GoogleFonts.jetBrainsMono(
-                                                   color: Color(0xFF1A1C1C),
-                                                 ),
-                                               ),
-                                             ),
-                                             TextButton(onPressed: (){}, child: Text(
-                                               'Change',
-                                               style: GoogleFonts.jetBrainsMono(
-                                                 color: Color(0xFF00D66B),
-                                               ),
-                                             ),)
-                                           ],
-                                         ),
-                                       ),
-                                     )
+                                      Expanded(
+                                        child: Container(
+                                          child: Row(
+                                            children: [
+                                              Icon(Icons.account_balance),
+                                              SizedBox(width: 5),
+                                              Expanded(
+                                                child: Text(
+                                                  'Default: Wells Fargo Checking (..8821)',
+                                                  style:
+                                                      GoogleFonts.jetBrainsMono(
+                                                        color: Color(
+                                                          0xFF1A1C1C,
+                                                        ),
+                                                      ),
+                                                ),
+                                              ),
+                                              TextButton(
+                                                onPressed: () {},
+                                                child: Text(
+                                                  'Change',
+                                                  style:
+                                                      GoogleFonts.jetBrainsMono(
+                                                        color: Color(
+                                                          0xFF00D66B,
+                                                        ),
+                                                      ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -938,7 +945,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                     fontSize: 14,
                                   ),
                                 ),
-                              )
+                              ),
                             ),
                             Expanded(
                               child: VerticalDivider(
@@ -966,7 +973,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                               children: [
                                 Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       'Dec 20, 2024',
@@ -985,7 +992,6 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                       ),
                                       child: Row(
                                         children: [
-
                                           Text(
                                             'Scheduled',
                                             style: GoogleFonts.hankenGrotesk(
@@ -1001,7 +1007,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                 SizedBox(height: 4),
                                 Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(12),
@@ -1009,7 +1015,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                     ),
                                     Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
                                           children: [
@@ -1039,7 +1045,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                     ),
                                     Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           '\$2,500.00',
@@ -1076,21 +1082,21 @@ class _SusurotationPageState extends State<SusurotationPage> {
                         Column(
                           children: [
                             Container(
-                                width: 32,
-                                height: 32,
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFE2E2E2),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '5',
-                                    style: GoogleFonts.jetBrainsMono(
-                                      color: Color(0xFF1F1C00),
-                                      fontSize: 14,
-                                    ),
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                color: Color(0xFFE2E2E2),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  '5',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFF1F1C00),
+                                    fontSize: 14,
                                   ),
-                                )
+                                ),
+                              ),
                             ),
                             Expanded(
                               child: VerticalDivider(
@@ -1118,7 +1124,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                               children: [
                                 Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       'Jan 03, 2025',
@@ -1137,7 +1143,11 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                       ),
                                       child: Row(
                                         children: [
-                                          Icon(Icons.flag_outlined,size: 12,color: Color(0xFF695F00),),
+                                          Icon(
+                                            Icons.flag_outlined,
+                                            size: 12,
+                                            color: Color(0xFF695F00),
+                                          ),
                                           Text(
                                             'Final Cycle Pot',
                                             style: GoogleFonts.hankenGrotesk(
@@ -1153,7 +1163,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                 SizedBox(height: 4),
                                 Row(
                                   mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(12),
@@ -1161,7 +1171,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                     ),
                                     Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
                                           children: [
@@ -1191,7 +1201,7 @@ class _SusurotationPageState extends State<SusurotationPage> {
                                     ),
                                     Column(
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           '\$2,500.00',
@@ -1219,8 +1229,122 @@ class _SusurotationPageState extends State<SusurotationPage> {
                       ],
                     ),
                   ),
+                  SizedBox(height: 24),
+                  Container(
+                    padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFEEEEEE),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
+                          children: [
+                            Container(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Icon(
+                                    Icons.lock_clock_rounded,
+                                    color: Color(0xFF006D33),
+                                    size: 15,
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    'Escrow Disbursal Protocol',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF1A1C1C),
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
 
+                            Text(
+                              'Zero Fees',
+                              style: GoogleFonts.jetBrainsMono(
+                                color: Color(0xFF3C4A3D),
+                                fontSize: 12,
+                                //fontWeight: FontWeight.bold
+                              ),
+                            ),
+                          ],
+                        ),
+                        Text(
+                          'Contributions are automatically debited on Thursday atmidnight and disburse by 9:00 AM Friday. Payout orderwas randomly assigned via smart contract on poolcreation date.',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: Color(0xFF3C4A3D),
+                            fontSize: 12,
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Icon(Icons.swap_horiz, color: Color(0xFF006D33)),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                textAlign: TextAlign.center,
+                                'Request Slot Swap with Member',
+                                style: GoogleFonts.hankenGrotesk(
+                                  color: Color(0xFF006D33),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Text(
+                                'Both parties must approve',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF3C4A3D),
+                                  fontSize: 14,
+                                  // fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 24),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      backgroundColor: Color(0XFFFAE500),
+                      fixedSize: Size(350, 56),
+                    ),
+                    icon: Icon(Icons.swap_horiz, color: Color(0xFF1F1C00)),
+                    iconAlignment: IconAlignment.end,
+                    label: Text(
+                      'Request Payout Slot Swap',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF1F1C00),
+                        fontSize: 20,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {},
+                    icon: Icon(Icons.shield,color: Color(0xFF006D33),),
+                    label: Text(
+                      '256-Bit Smart Escrow • Bank-Grade Rotational Protocol',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF3C4A3D),
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ],
