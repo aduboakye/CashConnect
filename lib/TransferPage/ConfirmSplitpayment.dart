@@ -9,6 +9,237 @@ class Confirmsplitpayment extends StatefulWidget {
 }
 
 class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
+  Widget receipient({
+    required String name,
+    required String username,
+    required String description,
+    required String accountType,
+    required String amount,
+    required String shareDescription,
+    required String image,
+    required IconData icon,
+  }) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+      decoration: BoxDecoration(
+        color: Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Stack(
+                clipBehavior: Clip.none,
+
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadiusGeometry.circular(12),
+                    child: Image.asset(image),
+                  ),
+                  Positioned(
+                    bottom: 0,
+                    right: -4,
+                    child: Center(
+                      child: Container(
+                        width: 14,
+                        height: 14,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFF006D33),
+                        ),
+                        child: Icon(Icons.check, color: Colors.white, size: 13),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        name,
+                        style: GoogleFonts.hankenGrotesk(
+                          fontSize: 20,
+                          color: Color(0xFF1A1C1C),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      SizedBox(width: 2),
+                      Text(
+                        username,
+                        style: GoogleFonts.jetBrainsMono(
+                          color: Color(0xFF5E5E5E),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    description,
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF3C4A3D),
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Icon(icon, color: Color(0xFF006D33), size: 12),
+                      SizedBox(width: 2),
+                      Text(
+                        accountType,
+                        style: GoogleFonts.jetBrainsMono(
+                          color: Color(0xFF006D33),
+                          fontSize: 12,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              Column(
+                children: [
+                  Text(
+                    amount,
+                    style: GoogleFonts.hankenGrotesk(
+                      fontSize: 20,
+                      color: Color(0xFF1A1C1C),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    shareDescription,
+                    style: GoogleFonts.jetBrainsMono(
+                      color: Color(0xFF5E5E5E),
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  int selectedIndex = 0;
+
+  Widget options({required String text1, required String text2}) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEEEEEE),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        children: [
+          // First option
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                setState(() {
+                  selectedIndex = 0;
+                });
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 3,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: selectedIndex == 0
+                      ? Colors.white
+                      : const Color(0xFFEEEEEE),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.pie_chart_outline,
+                      size: 18,
+                      color: selectedIndex == 0
+                          ? const Color(0xFF006D33)
+                          : const Color(0xFF5E5E5E),
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        text1,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.hankenGrotesk(
+                          color: selectedIndex == 0
+                              ? Colors.black
+                              : const Color(0xFF5E5E5E),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          // Second option
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                setState(() {
+                  selectedIndex = 1;
+                });
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 3,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: selectedIndex == 1
+                      ? Colors.white
+                      : const Color(0xFFEEEEEE),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.tune_outlined,
+                      size: 18,
+                      color: selectedIndex == 1
+                          ? const Color(0xFF006D33)
+                          : const Color(0xFF5E5E5E),
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        text2,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.hankenGrotesk(
+                          color: selectedIndex == 1
+                              ? Colors.black
+                              : const Color(0xFF5E5E5E),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -258,7 +489,6 @@ class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-
                               Text(
                                 'Balance after dispatch',
                                 style: GoogleFonts.hankenGrotesk(
@@ -281,6 +511,86 @@ class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
                     ),
                   ],
                 ),
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                decoration: BoxDecoration(
+                  color: Color(0xFFFFFFFF),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'CALCULATION LOGIC',
+                          style: GoogleFonts.jetBrainsMono(
+                            color: Color(0xFF5E5E5E),
+                            fontSize: 12,
+                          ),
+                        ),
+                        Text(
+                          'Remainder: \$0.00',
+                          style: GoogleFonts.jetBrainsMono(
+                            color: Color(0xFF006D33),
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12),
+                    options(
+                      text1: 'Equal Split (\$200 each)',
+                      text2: 'Custom Allocations',
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Allocated Recipients',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF1A1C1C),
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    '3 verified targets',
+                    style: GoogleFonts.jetBrainsMono(
+                      color: Color(0xFF5E5E5E),
+                      fontSize: 12,
+                      //fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 4),
+              receipient(
+                name: 'Sarah Jenkins',
+                username: '@sarahj',
+                description: 'Split Dinner & Rent Pool',
+                accountType: 'Verified ACH • Direct',
+                amount: '\$200.00',
+                shareDescription: '1/3 Share',
+                image: 'images/border.png',
+                icon: Icons.verified_outlined,
+              ),
+              SizedBox(height: 4),
+              receipient(
+                name: 'Michael Chen',
+                username: '@mchen',
+                description: 'Groceries Reimbursement',
+                accountType: 'Instant CashPay •Linked',
+                amount: '\$200.00',
+                shareDescription: '1/3 Share',
+                image: 'images/border.png',
+                icon: Icons.bolt_outlined,
               ),
             ],
           ),
