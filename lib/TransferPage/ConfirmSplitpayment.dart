@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 class Confirmsplitpayment extends StatefulWidget {
   const Confirmsplitpayment({super.key});
@@ -592,6 +593,204 @@ class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
                 image: 'images/border.png',
                 icon: Icons.bolt_outlined,
               ),
+              SizedBox(height: 4),
+              receipient(
+                name: 'Elena Rodrigo',
+                username: '@elena_r',
+                description: 'Utilities & High-speed Internet',
+                accountType: 'CashPay Wallet • Direct',
+                amount: '\$200.00',
+                shareDescription: '1/3 Share',
+                image: 'images/border.png',
+                icon: Icons.account_balance_wallet,
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 24, horizontal: 24),
+                decoration: BoxDecoration(
+                  color: Color(0xFFF3F3F4),
+                  borderRadius: BorderRadiusGeometry.circular(8),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            color: Color(0xFF63FF94),
+                            borderRadius: BorderRadiusGeometry.circular(4),
+                          ),
+                          child: Icon(
+                            FluentIcons.shield_lock_24_regular,
+                            color: Colors.black87,
+                            size: 28,
+                          ),
+                        ),
+                        SizedBox(width: 4),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'CASHPAY SMART ESCROW GUARD',
+                              style: GoogleFonts.hankenGrotesk(
+                                color: Color(0xFF1A1C1C),
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              '256-bit FDIC Member Bank Custody',
+                              style: GoogleFonts.jetBrainsMono(
+                                color: Color(0xFF5E5E5E),
+                                fontSize: 12,
+                                //fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Color(0xFFFFFFFF),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Settlement Speed',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFF5E5E5E),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  SizedBox(height: 6),
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.timer_outlined,
+                                        color: Color(0xFF006D33),
+                                        size: 18,
+                                      ),
+                                      SizedBox(width: 3),
+                                      Flexible(
+                                        child: Text(
+                                          '< 30 seconds',
+                                          style: GoogleFonts.jetBrainsMono(
+                                            color: Color(0xFF006D33),
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                          SizedBox(width: 8),
+
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Color(0xFFFFFFFF),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Cancellation\nWindow',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFF5E5E5E),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  SizedBox(height: 6),
+                                  Row(
+                                    children: [
+                                      Icon(
+                                        Icons.undo,
+                                        color: Color(0xFF006D33),
+                                        size: 18,
+                                      ),
+                                      SizedBox(width: 3),
+                                      Flexible(
+                                        child: Text(
+                                          '5s Instant Recall',
+                                          style: GoogleFonts.jetBrainsMono(
+                                            color: Color(0xFF006D33),
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              ElevatedButton.icon(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(12)
+                  ),
+                  fixedSize: Size(348, 76),
+                  backgroundColor: Color(0xFFFAE500)
+                ),
+                icon: Icon(Icons.arrow_forward,color: Color(0xFF1F1C00),),
+                iconAlignment: IconAlignment.end,
+                label: Text(
+                  'Confirm & Initiate Batch',
+                  style: GoogleFonts.hankenGrotesk(
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1F1C00),
+                    fontSize: 20,
+                  ),
+                ),
+              ),
+              TextButton.icon(onPressed: (){}, icon: Icon(Icons.fingerprint,color: Color(0xFF006D33),),
+                label:Text(
+                'FaceID / TouchID authorization prompt follows',
+                style: GoogleFonts.jetBrainsMono(
+                  color: Color(0xFF5E5E5E),
+                  fontSize: 12,
+                ),
+              ),),
+          Text(
+            'Edit Batch Recipients or Custom Split',
+            style: GoogleFonts.hankenGrotesk(
+              color: Color(0xFF3C4A3D),
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              decoration: TextDecoration.underline,
+              decorationColor: Color(0xFF3C4A3D),
+              decorationThickness: 1.5,
+              decorationStyle: TextDecorationStyle.solid,
+            )
+          )
             ],
           ),
         ),
