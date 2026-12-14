@@ -5,7 +5,7 @@ import 'package:cashconnect_fanancial_suite/Susu_page/susuContribution_page.dart
 import 'package:cashconnect_fanancial_suite/Susu_page/susuHub_homepage.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuRotation_page.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuTransfer.dart';
-import 'package:cashconnect_fanancial_suite/TransferPage/ConfirmSplitpayment.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/ConfirmMultiplepayment.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/add_BatchTransfer.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/add_members.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpay_request_page.dart';
@@ -60,7 +60,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  ConfirmTransfer(),
+      home: const  CashpayDashboard(),
     );
   }
 }

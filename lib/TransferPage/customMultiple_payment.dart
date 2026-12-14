@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/ConfirmMultiplepayment.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/multiple_splitpayment.dart';
 import 'package:flutter/material.dart';
@@ -1745,7 +1746,12 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
 
                 SizedBox(height: 20),
                 ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const Confirmmultiplepayment()),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     fixedSize: Size(350, 56),
                     backgroundColor: Color(0xFFFAE500),

@@ -15,7 +15,7 @@ class MultipleTransfer extends StatefulWidget {
 }
 
 class _MultipleTransferState extends State<MultipleTransfer> {
-  List<String> amoutdecision = ['Custom amount', 'Equal Spilt'];
+  List<String> amoutdecision = [ 'Equal Spilt','Custom amount'];
   int selection = 0;
 
   Widget decison() {

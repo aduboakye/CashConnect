@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/ConfirmMultiplepayment.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/customMultiple_payment.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,7 @@ Widget keypad() {
   );
 }
 
-List<String> textamountdecision = ['Custom Amounts','Equal Split'];
+List<String> textamountdecision = ['Equal Split','Custom Amounts',];
 List<String> amount = [r'+$50', '+\$100', '+\$250', 'Clear'];
 Widget amountreceiver({
   required String image,
@@ -666,7 +667,12 @@ class _MultipleSplitpaymentState extends State<MultipleSplitpayment> {
                 ),
                 SizedBox(height: 24),
                 ElevatedButton.icon(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const Confirmmultiplepayment()),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     fixedSize: Size(350, 56),
                     backgroundColor: Color(0xFFFAE500),

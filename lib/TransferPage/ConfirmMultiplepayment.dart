@@ -1,15 +1,16 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/complete_multipleTransfer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
-class Confirmsplitpayment extends StatefulWidget {
-  const Confirmsplitpayment({super.key});
+class Confirmmultiplepayment extends StatefulWidget {
+  const Confirmmultiplepayment({super.key});
 
   @override
-  State<Confirmsplitpayment> createState() => _ConfirmcustompaymentState();
+  State<Confirmmultiplepayment> createState() => _ConfirmcustompaymentState();
 }
 
-class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
+class _ConfirmcustompaymentState extends State<Confirmmultiplepayment> {
   Widget receipient({
     required String name,
     required String username,
@@ -249,7 +250,9 @@ class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
         leading: Row(
           children: [
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pop(context);
+              },
               icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
             ),
             Column(
@@ -752,7 +755,12 @@ class _ConfirmcustompaymentState extends State<Confirmsplitpayment> {
               ),
               SizedBox(height: 24),
               ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const CompleteMultipletransfer()),
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadiusGeometry.circular(12)
