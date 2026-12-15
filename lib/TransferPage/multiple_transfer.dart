@@ -3,9 +3,12 @@ import 'package:cashconnect_fanancial_suite/TransferPage/add_BatchTransfer.dart'
 import 'package:cashconnect_fanancial_suite/TransferPage/confirm_multipleTransfer.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/customMultiple_payment.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/multiple_splitpayment.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/scheduleTransfer_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/scheduleTransfer_page.dart';
+
 
 class MultipleTransfer extends StatefulWidget {
   const MultipleTransfer({super.key});
@@ -428,23 +431,34 @@ class _MultipleTransferState extends State<MultipleTransfer> {
                               fontSize: 12,
                             ),
                           ),
-                          Container(
-                            width: 102.76,
-                            height: 26,
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: Color(0xFFFFFFFF),
-                            ),
-                            child: Text(
-                              'Every Friday',
-                              style: GoogleFonts.hankenGrotesk(
-                                color: Color(0xFF006D33),
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
+                          GestureDetector(
+                            onTap: () {
+                              showModalBottomSheet(
+                                context: context,
+                                isScrollControlled: true,
+                                builder: (context) {
+                                  return const ScheduletransferPage();
+                                },
+                              );
+                            },
+                            child: Container(
+                              width: 102.76,
+                              height: 26,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: Color(0xFFFFFFFF),
+                              ),
+                              child: Text(
+                                'Every Friday',
+                                style: GoogleFonts.hankenGrotesk(
+                                  color: Color(0xFF006D33),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
                           ),

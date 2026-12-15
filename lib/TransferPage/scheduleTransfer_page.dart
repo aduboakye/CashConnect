@@ -12,6 +12,9 @@ class ScheduletransferPage extends StatefulWidget {
 }
 
 class _ScheduletransferPageState extends State<ScheduletransferPage> {
+  bool isEnabled = true;
+  bool isTrue = true;
+
   DateTime selectedDate = DateTime.now();
   Widget calendar() {
     return Container(
@@ -45,11 +48,11 @@ class _ScheduletransferPageState extends State<ScheduletransferPage> {
             ],
           ),
 
-          const SizedBox(height: 12),
+          //const SizedBox(height: 12),
 
           CalendarDatePicker(
             initialDate: selectedDate,
-            firstDate: DateTime(2020),
+            firstDate: DateTime(2026),
             lastDate: DateTime(2050, 12, 31),
             onDateChanged: (date) {
               setState(() {
@@ -57,68 +60,138 @@ class _ScheduletransferPageState extends State<ScheduletransferPage> {
               });
             },
           ),
+          // SizedBox(height: 12,),
+          Container(
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            decoration: BoxDecoration(
+              color: Color(0xFFF3F3F4),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: ListTile(
+              leading: Icon(
+                Icons.event_repeat_outlined,
+                color: Color(0xFF006D33),
+              ),
+              title: Text(
+                'First debit on Friday, Nov 15, 2024',
+                style: GoogleFonts.hankenGrotesk(
+                  color: Color(0xFF1A1C1C),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              subtitle: Text(
+                'Repeats monthly on the 15th • Estimated arrival instant',
+                style: GoogleFonts.hankenGrotesk(
+                  color: Color(0xFF5E5E5E),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leadingWidth: double.infinity,
-        leading: Row(
-          children: [
-            IconButton(
+
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 12,
+          ),
+          child: Center(
+            heightFactor: 1,
+            child: ElevatedButton.icon(
               onPressed: () {},
-              icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
-            ),
-            Text(
-              'Set Transfer\nSchedule',
-              style: GoogleFonts.hankenGrotesk(
-                color: Color(0xFF1A1C1C),
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFAE500),
+                fixedSize: const Size(350, 56),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              icon: const Icon(
+                Icons.check_circle_outline,
+                color: Color(0xFF1F1C00),
+              ),
+              label: Text(
+                'Save Schedule',
+                style: GoogleFonts.hankenGrotesk(
+                  fontSize: 16,
+                  color: const Color(0xFF1F1C00),
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ],
+          ),
         ),
-        actionsPadding: EdgeInsets.symmetric(horizontal: 20),
-        actions: [
-          TextButton.icon(
-            onPressed: () {},
-            icon: Icon(Icons.lock_outline, color: Color(0xFF006D33)),
-            style: TextButton.styleFrom(
-              minimumSize: Size.zero,
-              backgroundColor: Color(0xFFF3F3F4),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            label: Text(
-              '256-BIT SSL',
-              style: GoogleFonts.jetBrainsMono(
-                color: Color(0xFF1A1C1C),
-                fontSize: 14,
-              ),
-            ),
-          ),
-          SizedBox(width: 4),
-          Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              color: Color(0xFF006D33),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(Icons.person_outline, color: Color(0xFFFFFFFF)),
-          ),
-        ],
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.only(left: 20,top:65,right: 20 ),
         child: SingleChildScrollView(
           child: Column(
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
+                      ),
+                      Text(
+                        'Set Transfer\nSchedule',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF1A1C1C),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          TextButton.icon(
+                            onPressed: () {},
+                            icon: Icon(Icons.lock_outline, color: Color(0xFF006D33)),
+                            style: TextButton.styleFrom(
+                              minimumSize: Size.zero,
+                              backgroundColor: Color(0xFFF3F3F4),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            label: Text(
+                              '256-BIT SSL',
+                              style: GoogleFonts.jetBrainsMono(
+                                color: Color(0xFF1A1C1C),
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF006D33),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(Icons.person_outline, color: Color(0xFFFFFFFF)),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ],
+              ),
               Row(
                 children: [
                   TextButton.icon(
@@ -630,7 +703,7 @@ class _ScheduletransferPageState extends State<ScheduletransferPage> {
                   ),
                 ],
               ),
-              SizedBox(height: 5,),
+              SizedBox(height: 5),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -660,7 +733,210 @@ class _ScheduletransferPageState extends State<ScheduletransferPage> {
                   ),
                 ],
               ),
-              calendar()
+              calendar(),
+              SizedBox(height: 24),
+
+              SizedBox(
+                width: double.infinity,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextButton.icon(
+                      onPressed: null,
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        alignment: Alignment.centerLeft,
+                      ),
+                      icon: Icon(
+                        Icons.shield,
+                        color: Color(0xFF006D33),
+                      ),
+                      label: Text(
+                        'CashPay Smart Guardrails',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF1A1C1C),
+                          fontSize: 20,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        horizontalTitleGap: 8,
+
+                        leading: Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF6AF3AF),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.shield_outlined,
+                            color: Color(0xFF006D33),
+                          ),
+                        ),
+
+                        title: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                r'Skip if balance < $500',
+                                style: GoogleFonts.hankenGrotesk(
+                                  color: const Color(0xFF1A1C1C),
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(width: 4),
+
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 2,
+                              ),
+                              color: const Color(0xFF8DAF9D),
+                              child: Text(
+                                'PRO',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: const Color(0xFF006D33),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        subtitle: Text(
+                          'Repeats monthly on the 15th • Estimated arrival instant',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: const Color(0xFF5E5E5E),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+
+                        trailing: Switch(
+                          value: isEnabled,
+                          activeThumbColor: Colors.white,
+                          activeTrackColor: const Color(0xFF006D33),
+                          inactiveThumbColor: Colors.white,
+                          inactiveTrackColor: const Color(0xFFE8E8E8),
+                          onChanged: (value) {
+                            setState(() {
+                              isEnabled = value;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                    Divider(
+                      height: 1,
+                      thickness: 1,
+                      color: Color(0xFF5E5E5E),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        horizontalTitleGap: 8,
+
+                        leading: Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEEEEEE),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.notifications_active_outlined,
+                            color: Color(0xFF1A1C1C),
+                          ),
+                        ),
+
+                        title: Text(
+                          'Notify 24 hours prior',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: const Color(0xFF1A1C1C),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+
+                        subtitle: Text(
+                          'Sends a push alert with 1-tap snooze before funds transfer.',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: const Color(0xFF5E5E5E),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+
+                        trailing: Switch(
+                          value: isTrue,
+                          activeThumbColor: Colors.white,
+                          activeTrackColor: const Color(0xFF006D33),
+                          inactiveThumbColor: Colors.white,
+                          inactiveTrackColor: const Color(0xFFE8E8E8),
+                          onChanged: (value) {
+                            setState(() {
+                              isTrue = value;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24,),
+              TextButton.icon(
+                onPressed: () {},
+                icon: Icon(
+                  Icons.lock_clock_outlined,
+                  color: Color(0xFF5E5E5E),
+                  size: 15,
+                ),
+
+                label: Text(
+                  textAlign: TextAlign.center,
+                  'FDIC-insured partner deposits • Cancel or pause anytime',
+                  style: GoogleFonts.jetBrainsMono(
+                    color: Color(0xFF5E5E5E),
+                    fontSize: 12,
+
+                  ),
+                ),
+              ),
+              SizedBox(height: 24,),
+              TextButton(
+                onPressed: () {},
+
+                child: Text(
+                  textAlign: TextAlign.center,
+                  'DISMISS AND DISCARD CHANGES',
+                  style: GoogleFonts.hankenGrotesk(
+                    color: Color(0xFF5E5E5E),
+                    fontSize: 14,
+
+                  ),
+                ),
+              ),
             ],
           ),
         ),
