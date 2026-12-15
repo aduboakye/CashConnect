@@ -48,6 +48,7 @@ dependencies:
   dotted_border: ^3.1.0
   material_symbols_icons: ^4.2960.0
   fluentui_system_icons: ^1.1.273
+  intl: ^0.20.3
 
 dev_dependencies:
   flutter_test:
