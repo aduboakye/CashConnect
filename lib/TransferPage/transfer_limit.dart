@@ -14,8 +14,12 @@ class _TransferLimitState extends State<TransferLimit> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.arrow_back, color: Color(0xFF006D33), size: 16),
+          onPressed: () {
+            setState(() {
+              Navigator.pop(context);
+            });
+          },
+          icon: Icon(Icons.arrow_back, color: Color(0xFF006D33),),
         ),
         centerTitle: false,
         title: Text(
@@ -316,7 +320,30 @@ class _TransferLimitState extends State<TransferLimit> {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
+                    SizedBox(height: 4,),
+                    ElevatedButton(
+                      onPressed: () {
 
+                      },
+                      style: ElevatedButton.styleFrom(
+                        fixedSize: Size(350, 56),
+                        backgroundColor: Color(0xFF1A1C1C),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: FittedBox(
+                        child: Text(
+                          r'Learn About Limit Increases',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: Color(0xFFFFFFFF),
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 1,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

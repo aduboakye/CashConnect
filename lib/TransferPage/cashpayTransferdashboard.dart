@@ -2,6 +2,7 @@ import 'package:cashconnect_fanancial_suite/TransferPage/add_BatchTransfer.dart'
 import 'package:cashconnect_fanancial_suite/TransferPage/add_members.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/receiverTransfer_Page.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/transferKeyboard_page.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/transfer_limit.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -639,7 +640,11 @@ class _CashpaytransferdashboardState extends State<Cashpaytransferdashboard> {
                     icon: Icon(Icons.dialpad, color: Color(0xFF3C4A3D)),
                   ),
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      setState(() {
+                        Navigator.push(context, MaterialPageRoute(builder :(context)=> const TransferLimit()));
+                      });
+                    },
                     icon: Icon(Icons.receipt_long, color: Color(0xFF3C4A3D)),
                   ),
                 ],
