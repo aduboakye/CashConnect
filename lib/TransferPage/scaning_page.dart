@@ -448,19 +448,20 @@ class _ScaningPageState extends State<ScaningPage> {
                           Positioned(
                             right: 0,
                             bottom: 0,
-                            child:  Container(
-                            width: 16,
-                            height: 16,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF006D33),
-                              shape: BoxShape.circle,
+                            child: Container(
+                              width: 16,
+                              height: 16,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF006D33),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                Icons.verified,
+                                color: Color(0xFFFFFFFF),
+                                size: 12,
+                              ),
                             ),
-                            child: Icon(
-                              Icons.verified,
-                              color: Color(0xFFFFFFFF),
-                              size: 12,
-                            ),
-                          ),)
+                          ),
                         ],
                       ),
                       title: Row(
@@ -473,7 +474,11 @@ class _ScaningPageState extends State<ScaningPage> {
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          Icon(Icons.verified, color: Color(0xFF006D33),size: 14,),
+                          Icon(
+                            Icons.verified,
+                            color: Color(0xFF006D33),
+                            size: 14,
+                          ),
                         ],
                       ),
                       subtitle: Text(
@@ -525,6 +530,105 @@ class _ScaningPageState extends State<ScaningPage> {
                         ),
                       ),
                     ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Color(0xFFF3F3F4),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    SizedBox(height: 12),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Icon(Icons.link, color: Color(0xFF5E5E5E)),
+                      title: Text(
+                        'Or Paste \nPayment Link',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF1A1C1C),
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+
+                      trailing: TextButton.icon(
+                        onPressed: () {},
+                        icon: Icon(
+                          Icons.lock_outline_rounded,
+                          color: Color(0xFF6C7B6C),
+                        ),
+                        label: Text(
+                          '256-Bit\nEncrypted',
+                          style: GoogleFonts.jetBrainsMono(
+                            color: Color(0xFF3C4A3D),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Container(
+                      width: 350,
+                      height: 56,
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFFFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Row(
+                        children: [
+                          Text(
+                            'https://',
+                            style: GoogleFonts.jetBrainsMono(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFFBBCBB9),
+                            ),
+                          ),
+
+                          Expanded(
+                            child: Text(
+                              'cashpay.me/pay/sarahj-920x',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.jetBrainsMono(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF1A1C1C),
+                              ),
+                            ),
+                          ),
+
+                          SizedBox(width: 8),
+
+                          TextButton.icon(
+                            onPressed: () {},
+                            style: TextButton.styleFrom(
+                              backgroundColor: Color(0xFFE2E2E2),
+                              foregroundColor: Color(0xFF1A1C1C),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                            icon: Icon(
+                              Icons.content_paste,
+                              size: 20,
+                            ),
+                            label: Text(
+                              'Paste',
+                              style: GoogleFonts.hankenGrotesk(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
                   ],
                 ),
               ),
