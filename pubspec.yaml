@@ -50,6 +50,7 @@ dependencies:
   fluentui_system_icons: ^1.1.273
   intl: ^0.20.3
   table_calendar: ^3.3.0
+  mobile_scanner: ^7.5.1
 
 dev_dependencies:
   flutter_test:

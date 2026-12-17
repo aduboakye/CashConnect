@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
-
+import 'package:mobile_scanner/mobile_scanner.dart';
 
 class ScaningPage extends StatefulWidget {
   const ScaningPage({super.key});
@@ -11,7 +11,57 @@ class ScaningPage extends StatefulWidget {
 }
 
 class _ScaningPageState extends State<ScaningPage> {
-  final List<String> keypadKeys = [
+  int selectedint = 0;
+  List<String> scanneroption = ['Scan Code', 'My Code', 'NFC Touch'];
+  List<IconData> scannericons = [
+    Icons.qr_code_scanner,
+    Icons.qr_code_2,
+    Icons.contactless_outlined,
+  ];
+  Widget ScanningOption() {
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+        decoration: BoxDecoration(
+          color: Color(0xFFE8E8E8),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: List.generate(scanneroption.length, (index) {
+            final bool Selected = selectedint == index;
+            final scanningtext = scanneroption[index];
+            return TextButton.icon(
+              style: TextButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                backgroundColor: Selected
+                    ? Color(0xFFFFFFFF)
+                    : Colors.transparent,
+                minimumSize: Size.zero,
+              ),
+              onPressed: () {
+                setState(() {
+                  selectedint = index;
+                });
+              },
+              icon: Icon(
+                scannericons[index],
+                color: Selected ? Color(0xFF006D33) : Color(0xFF5E5E5E),
+              ),
+              label: Text(
+                scanningtext,
+                style: GoogleFonts.hankenGrotesk(
+                  color: Selected ? Color(0xFF1A1C1C) : Color(0xFF5E5E5E),
+                ),
+              ),
+            );
+          }),
+        ),
+      ),
+    );
+  }
+  /*final List<String> keypadKeys = [
     '1',
     '2',
     '3',
@@ -163,7 +213,7 @@ class _ScaningPageState extends State<ScaningPage> {
     );
   }
 
-  final List<String> amount = [r'+$10', r'+$25', r'+50', r'+$100', 'clear'];
+  final List<String> amount = [r'+$10', r'+$25', r'+50', r'+$100', 'clear']; */
 
   @override
   Widget build(BuildContext context) {
@@ -171,9 +221,12 @@ class _ScaningPageState extends State<ScaningPage> {
       appBar: AppBar(
         leading: Row(
           children: [
-            IconButton(onPressed: () {
-              Navigator.pop(context);
-            }, icon: Icon(Icons.arrow_back)),
+            IconButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              icon: Icon(Icons.arrow_back),
+            ),
             SizedBox(width: 14),
             Text(
               'Scan & Pay',
@@ -212,13 +265,122 @@ class _ScaningPageState extends State<ScaningPage> {
         ],
         actionsPadding: EdgeInsets.symmetric(horizontal: 8),
       ),
-      body: SafeArea(
-        child: Padding(
-          padding:  EdgeInsets.symmetric(horizontal: 20),
+      body:
+         Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20),
           child: SingleChildScrollView(
             child: Column(
               children: [
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: ScanningOption(),
+                ),
+                SizedBox(height: 24),
                 Container(
+                  padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: Color(0xFF2F3131),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.circle,
+                                  color: Color(0xFF00D66B),
+                                  size: 10,
+                                ),
+                                SizedBox(width: 3),
+                                Text(
+                                  'SENSOR ACTIVE',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFFF0F1F1),
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  onPressed: () {},
+                                  icon: Icon(
+                                    Icons.flash_on_outlined,
+                                    color: Color(0xFFF0F1F1),
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: () {},
+                                  icon: Icon(
+                                    Icons.camera_alt_outlined,
+                                    color: Color(0xFFF0F1F1),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        width: 300,
+                        height: 300,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: MobileScanner(
+                                onDetect: (capture) {
+                                  final barcodes = capture.barcodes;
+
+                                  for (final barcode in barcodes) {
+                                    debugPrint(barcode.rawValue);
+                                  }
+                                },
+                              ),
+                            ),
+
+                            IgnorePointer(
+                              child: Icon(
+                                Icons.crop_free,
+                                size: 300,
+                                color: Color(0xFF39D353),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.center_focus_strong_outlined,
+                            color: Color(0xFF39D353),
+                          ),
+                          Expanded(
+                            child: Text(
+                              textAlign: TextAlign.center,
+                              'Align QR code within reticle or bring device near NFC tag',
+                              style: GoogleFonts.hankenGrotesk(
+                                  color: Color(0xFFF0F1F1),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+
+                /*Container(
                   width: 390,
                   padding: const EdgeInsets.only(left: 20, right: 20, top: 8),
                   child: Container(
@@ -295,9 +457,9 @@ class _ScaningPageState extends State<ScaningPage> {
                       ],
                     ),
                   ),
-                ),
+                ),*/
 
-                Container(
+                /*Container(
                   width: 390,
                   padding: EdgeInsets.only(
                     left: 20,
@@ -675,12 +837,12 @@ class _ScaningPageState extends State<ScaningPage> {
                       color: Color(0xFF3C4A3D),
                     ),
                   ),
-                ),
+                )*/
               ],
             ),
           ),
         ),
-      ),
+
     );
   }
 }
