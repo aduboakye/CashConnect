@@ -49,6 +49,7 @@ dependencies:
   material_symbols_icons: ^4.2960.0
   fluentui_system_icons: ^1.1.273
   intl: ^0.20.3
+  table_calendar: ^3.3.0
 
 dev_dependencies:
   flutter_test:
