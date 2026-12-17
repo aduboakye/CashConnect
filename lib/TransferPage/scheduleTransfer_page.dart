@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:cashconnect_fanancial_suite/TransferPage/customSchedulepayment.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -656,49 +657,68 @@ class _ScheduletransferPageState extends State<ScheduletransferPage> {
                       ],
                     ),
                   ),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                    decoration: BoxDecoration(
-                      color: Color(0xFFF3F3F4),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start, // left-align all lines
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              'Custom',
-                              style: GoogleFonts.hankenGrotesk(
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFF1A1C1C),
-                                fontSize: 16,
-                              ),
+                  GestureDetector(
+                    onTap: (){
+                      setState(() {
+                        showModalBottomSheet(
+                          context: context,
+                          isScrollControlled: true,
+                          clipBehavior: Clip.antiAlias,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(24),
                             ),
-                            Icon(Icons.tune_outlined, size: 15),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Quarterly / Bespoke',
-                          style: GoogleFonts.hankenGrotesk(
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF5E5E5E),
-                            fontSize: 12,
                           ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Configure rules',
-                          style: GoogleFonts.jetBrainsMono(
-                            fontWeight: FontWeight.w700,
-                            color: const Color(0xFF5E5E5E),
-                            fontSize: 14,
+                          builder: (context) {
+                            return const Customschedulepayment();
+                          },
+                        );
+                      });
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFF3F3F4),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start, // left-align all lines
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            children: [
+                              Text(
+                                'Custom',
+                                style: GoogleFonts.hankenGrotesk(
+                                  fontWeight: FontWeight.w700,
+                                  color: const Color(0xFF1A1C1C),
+                                  fontSize: 16,
+                                ),
+                              ),
+                              Icon(Icons.tune_outlined, size: 15),
+                            ],
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            'Quarterly / Bespoke',
+                            style: GoogleFonts.hankenGrotesk(
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF5E5E5E),
+                              fontSize: 12,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Configure rules',
+                            style: GoogleFonts.jetBrainsMono(
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF5E5E5E),
+                              fontSize: 14,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

@@ -248,7 +248,9 @@ class _CustomschedulepaymentState extends State<Customschedulepayment> {
                   Container(
                     child: Row(
                       children: [
-                        IconButton(onPressed: () {}, icon: Icon(Icons.close)),
+                        IconButton(onPressed: () {
+                          Navigator.pop(context);
+                        }, icon: Icon(Icons.close)),
                         Container(
                           width: 32,
                           height: 32,
