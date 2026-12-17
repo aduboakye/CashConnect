@@ -265,122 +265,270 @@ class _ScaningPageState extends State<ScaningPage> {
         ],
         actionsPadding: EdgeInsets.symmetric(horizontal: 8),
       ),
-      body:
-         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20),
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: ScanningOption(),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: ScanningOption(),
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Color(0xFF2F3131),
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                SizedBox(height: 24),
-                Container(
-                  padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-                  decoration: BoxDecoration(
-                    color: Color(0xFF2F3131),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Column(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.circle,
+                                color: Color(0xFF00D66B),
+                                size: 10,
+                              ),
+                              SizedBox(width: 3),
+                              Text(
+                                'SENSOR ACTIVE',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFFF0F1F1),
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          child: Row(
+                            children: [
+                              IconButton(
+                                onPressed: () {},
+                                icon: Icon(
+                                  Icons.flash_on_outlined,
+                                  color: Color(0xFFF0F1F1),
+                                ),
+                              ),
+                              IconButton(
+                                onPressed: () {},
+                                icon: Icon(
+                                  Icons.camera_alt_outlined,
+                                  color: Color(0xFFF0F1F1),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      width: 300,
+                      height: 300,
+                      child: Stack(
+                        alignment: Alignment.center,
                         children: [
-                          Container(
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.circle,
-                                  color: Color(0xFF00D66B),
-                                  size: 10,
-                                ),
-                                SizedBox(width: 3),
-                                Text(
-                                  'SENSOR ACTIVE',
-                                  style: GoogleFonts.jetBrainsMono(
-                                    color: Color(0xFFF0F1F1),
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ],
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: MobileScanner(
+                              onDetect: (capture) {
+                                final barcodes = capture.barcodes;
+
+                                for (final barcode in barcodes) {
+                                  debugPrint(barcode.rawValue);
+                                }
+                              },
                             ),
                           ),
-                          Container(
-                            child: Row(
-                              children: [
-                                IconButton(
-                                  onPressed: () {},
-                                  icon: Icon(
-                                    Icons.flash_on_outlined,
-                                    color: Color(0xFFF0F1F1),
-                                  ),
-                                ),
-                                IconButton(
-                                  onPressed: () {},
-                                  icon: Icon(
-                                    Icons.camera_alt_outlined,
-                                    color: Color(0xFFF0F1F1),
-                                  ),
-                                ),
-                              ],
+
+                          IgnorePointer(
+                            child: Icon(
+                              Icons.crop_free,
+                              size: 300,
+                              color: Color(0xFF39D353),
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(
-                        width: 300,
-                        height: 300,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: MobileScanner(
-                                onDetect: (capture) {
-                                  final barcodes = capture.barcodes;
-
-                                  for (final barcode in barcodes) {
-                                    debugPrint(barcode.rawValue);
-                                  }
-                                },
-                              ),
+                    ),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.center_focus_strong_outlined,
+                          color: Color(0xFF39D353),
+                        ),
+                        Expanded(
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            'Align QR code within reticle or bring device near NFC tag',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFFF0F1F1),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
                             ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                decoration: BoxDecoration(
+                  color: Color(0xFFFFFFFF),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
-                            IgnorePointer(
-                              child: Icon(
-                                Icons.crop_free,
-                                size: 300,
-                                color: Color(0xFF39D353),
+                      children: [
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Color(0xFF7DCFB5),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 16,
+                                height: 16,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFF006D33),
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  Icons.check,
+                                  color: Color(0xFFFFFFFF),
+                                  size: 12,
+                                ),
                               ),
+                              SizedBox(width: 3),
+                              Text(
+                                'QR CODE IDENTIFIED',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF006D33),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          'Just now',
+                          style: GoogleFonts.jetBrainsMono(
+                            color: Color(0xFF5E5E5E),
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 12),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Stack(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.asset('images/border.png'),
+                          ),
+                          Positioned(
+                            right: 0,
+                            bottom: 0,
+                            child:  Container(
+                            width: 16,
+                            height: 16,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF006D33),
+                              shape: BoxShape.circle,
                             ),
-                          ],
+                            child: Icon(
+                              Icons.verified,
+                              color: Color(0xFFFFFFFF),
+                              size: 12,
+                            ),
+                          ),)
+                        ],
+                      ),
+                      title: Row(
+                        children: [
+                          Text(
+                            'Sarah Jenkins',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFF1A1C1C),
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Icon(Icons.verified, color: Color(0xFF006D33),size: 14,),
+                        ],
+                      ),
+                      subtitle: Text(
+                        '@sarahj • Split Dinner & Drinks',
+                        style: GoogleFonts.jetBrainsMono(
+                          color: Color(0xFF5E5E5E),
+                          fontSize: 14,
+                          //fontWeight: FontWeight.w700,
                         ),
                       ),
-                      Row(
+                      trailing: Column(
                         children: [
-                          Icon(
-                            Icons.center_focus_strong_outlined,
-                            color: Color(0xFF39D353),
+                          Text(
+                            r'+$50.00',
+                            style: GoogleFonts.jetBrainsMono(
+                              color: Color(0xFF006D33),
+                              fontSize: 14,
+                              //fontWeight: FontWeight.w700,
+                            ),
                           ),
-                          Expanded(
-                            child: Text(
-                              textAlign: TextAlign.center,
-                              'Align QR code within reticle or bring device near NFC tag',
-                              style: GoogleFonts.hankenGrotesk(
-                                  color: Color(0xFFF0F1F1),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700
-                              ),
+                          Text(
+                            'Auto\nRequest',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFF5E5E5E),
+                              fontSize: 12,
+                              //fontWeight: FontWeight.w700,
                             ),
                           ),
                         ],
                       ),
-                    ],
-                  ),
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: () {},
+                      style: ElevatedButton.styleFrom(
+                        fixedSize: Size(350, 56),
+                        backgroundColor: Color(0xFF006D33),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      icon: Icon(Icons.arrow_forward, color: Color(0xFFFFFFFF)),
+                      iconAlignment: IconAlignment.end,
+                      label: Text(
+                        r'Proceed to Transfer $50.00',
+                        style: GoogleFonts.hankenGrotesk(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFFFFFFF),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-
-                /*Container(
+              ),
+              /*Container(
                   width: 390,
                   padding: const EdgeInsets.only(left: 20, right: 20, top: 8),
                   child: Container(
@@ -459,7 +607,7 @@ class _ScaningPageState extends State<ScaningPage> {
                   ),
                 ),*/
 
-                /*Container(
+              /*Container(
                   width: 390,
                   padding: EdgeInsets.only(
                     left: 20,
@@ -838,11 +986,10 @@ class _ScaningPageState extends State<ScaningPage> {
                     ),
                   ),
                 )*/
-              ],
-            ),
+            ],
           ),
         ),
-
+      ),
     );
   }
 }
