@@ -36,12 +36,8 @@ class _ScaningPageState extends State<ScaningPage> {
               Positioned(
                 right: 0,
                 bottom: 0,
-               child:  Icon(
-                    Icons.circle,
-                    color: Color(0xFF006D33),
-                    size: 12,
-                ),
-              )
+                child: Icon(Icons.circle, color: Color(0xFF006D33), size: 12),
+              ),
             ],
           ),
           Text(
@@ -248,10 +244,9 @@ class _ScaningPageState extends State<ScaningPage> {
                           ),
 
                           IgnorePointer(
-                            child: Icon(
-                              Icons.crop_free,
-                              size: 300,
-                              color: Color(0xFF39D353),
+                            child: CustomPaint(
+                              size: const Size(230, 230),
+                              painter: ScannerCorners(),
                             ),
                           ),
                         ],
@@ -577,11 +572,49 @@ class _ScaningPageState extends State<ScaningPage> {
                           username: '@elena_r',
                           image: 'images/border.png',
                         ),
-                        recentScan(
-                          titlname: 'Elena R.',
-                          username: '@elena_r',
-                          image: 'images/Overlay.png',
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                  decoration: BoxDecoration(
+                    color: Color(0xFFFFFFFF),
+                    borderRadius: BorderRadiusGeometry.circular(8),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: Color(0xFFEAE7B2),
                         ),
+                        child: IconButton(
+                          onPressed: () {},
+                          icon: Icon(Icons.add_photo_alternate_outlined,color: Color(0xFF1F1C00),size: 22,)
+                          ),
+                        ),
+
+                      Text(
+                        'Gallery',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF1A1C1C),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                      Text(
+                        'Upload QR',
+                        style: GoogleFonts.jetBrainsMono(
+                          color: Color(0xFF5E5E5E),
+                          //fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
                       ],
                     ),
                   ],
@@ -597,43 +630,94 @@ class _ScaningPageState extends State<ScaningPage> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                 child: Row(
-                   mainAxisAlignment: MainAxisAlignment.center,
-                   children: [
-                     Icon(Icons.qr_code_scanner_outlined, color: Color(0xFF1F1C00),size: 22,),
-                     SizedBox(width: 3),
-                     Text(
-                       'Scan Photo from Gallery',
-                       style: GoogleFonts.hankenGrotesk(
-                         fontSize: 20,
-                         fontWeight: FontWeight.bold,
-                         color: Color(0xFF1F1C00),
-                       ),
-                     ),
-                     SizedBox(width: 3),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.qr_code_scanner_outlined,
+                      color: Color(0xFF1F1C00),
+                      size: 22,
+                    ),
+                    SizedBox(width: 3),
+                    Text(
+                      'Scan Photo from Gallery',
+                      style: GoogleFonts.hankenGrotesk(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF1F1C00),
+                      ),
+                    ),
+                    SizedBox(width: 3),
 
-                     Icon(Icons.arrow_forward, color: Color(0xFF1F1C00),size: 20,),
-
-                   ],
-                 ),
+                    Icon(
+                      Icons.arrow_forward,
+                      color: Color(0xFF1F1C00),
+                      size: 20,
+                    ),
+                  ],
+                ),
               ),
-          TextButton.icon(
-            onPressed: () {},
-            icon: Icon(Icons.verified_user_outlined,color: Color(0xFF006D33),),
-            label: Text(
-              textAlign: TextAlign.center,
-              'End-to-end encrypted contactless P2P • Zero platform fees',
-              style: GoogleFonts.hankenGrotesk(
-                fontSize: 14,
-                color: Color(0xFF3C4A3D),
+              TextButton.icon(
+                onPressed: () {},
+                icon: Icon(
+                  Icons.verified_user_outlined,
+                  color: Color(0xFF006D33),
+                ),
+                label: Text(
+                  textAlign: TextAlign.center,
+                  'End-to-end encrypted contactless P2P • Zero platform fees',
+                  style: GoogleFonts.hankenGrotesk(
+                    fontSize: 14,
+                    color: Color(0xFF3C4A3D),
+                  ),
+                ),
               ),
-            ),
-
-          )
             ],
           ),
         ),
       ),
     );
+  }
+}
+
+class ScannerCorners extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFF006D33)
+      ..strokeWidth = 3
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    const double length = 20;
+
+    final w = size.width;
+    final h = size.height;
+
+    final path = Path()
+      // Top left
+      ..moveTo(0, length)
+      ..lineTo(0, 0)
+      ..lineTo(length, 0)
+      // Top right
+      ..moveTo(w - length, 0)
+      ..lineTo(w, 0)
+      ..lineTo(w, length)
+      // Bottom left
+      ..moveTo(0, h - length)
+      ..lineTo(0, h)
+      ..lineTo(length, h)
+      // Bottom right
+      ..moveTo(w - length, h)
+      ..lineTo(w, h)
+      ..lineTo(w, h - length);
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return false;
   }
 }
