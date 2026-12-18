@@ -431,7 +431,7 @@ class _RequestscanningpageState extends State<Requestscanningpage> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: Color(0xFF7E9582),
+                            color: Color(0xFF81C895),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -563,35 +563,110 @@ class _RequestscanningpageState extends State<Requestscanningpage> {
                       ),
                     ],
                   ),
-                 Row(
-                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                   children: [
-                     sharingoption(
-                       titlname: 'WhatsApp',
-                       color: Color(0xFF7EDDBF),
-                       icon: Icons.message_outlined,
-                       Iconcolor: Color(0xFF128C7E),
-                     ),
-                     sharingoption(
-                       titlname: 'WhatsApp',
-                       color: Color(0xFF7EDDBF),
-                       icon: Icons.message_outlined,
-                       Iconcolor: Color(0xFF128C7E),
-                     ),
-                     sharingoption(
-                       titlname: 'WhatsApp',
-                       color: Color(0xFF7EDDBF),
-                       icon: Icons.message_outlined,
-                       Iconcolor: Color(0xFF128C7E),
-                     ),
-                     sharingoption(
-                       titlname: 'WhatsApp',
-                       color: Color(0xFF7EDDBF),
-                       icon: Icons.message_outlined,
-                       Iconcolor: Color(0xFF128C7E),
-                     ),
-                   ],
-                 )
+                  SizedBox(height: 8),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      spacing: 10,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        sharingoption(
+                          titlname: 'WhatsApp',
+                          color: Color(0xFF7EDDBF),
+                          icon: Icons.message_outlined,
+                          Iconcolor: Color(0xFF128C7E),
+                        ),
+                        sharingoption(
+                          titlname: 'Messages',
+                          color: Color(0xFF6798B3),
+                          icon: Icons.sms_outlined,
+                          Iconcolor: Color(0xFF007AFF),
+                        ),
+                        sharingoption(
+                          titlname: 'Nearby',
+                          color: Color(0xFF81C895),
+                          icon: Icons.podcasts_outlined,
+                          Iconcolor: Color(0xFF006D33),
+                        ),
+                        sharingoption(
+                          titlname: 'Stories',
+                          color: Color(0xFFDD9DB2),
+                          icon: Icons.photo_camera_outlined,
+                          Iconcolor: Color(0xFFC13584),
+                        ),
+                        sharingoption(
+                          titlname: 'More',
+                          color: Color(0xFFEEEEEE),
+                          icon: Icons.ios_share_outlined,
+                          Iconcolor: Color(0xFF5E5E5E),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 8,),
+            ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                fixedSize: Size(350, 56),
+                backgroundColor: Color(0xFFFAE500),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+
+                  Text(
+                    'Share Payment Request',
+                    style: GoogleFonts.hankenGrotesk(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF1F1C00),
+                    ),
+                  ),
+                  SizedBox(width: 3),
+
+                  Icon(
+                    Icons.arrow_forward,
+                    color: Color(0xFF1F1C00),
+                    size: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 8,),
+            Container(
+              padding: EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8,
+              ),
+              decoration: BoxDecoration(
+                color: Color(0xFFF3F3F4),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.lock_outline_rounded,
+                    color: Color(0xFF006D33),
+                    size: 12,
+                  ),
+                  SizedBox(width: 3),
+                  Expanded(
+                    child: Text(
+                      '256-bit Bank-Grade Encryption • Zero processing fees',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF5E5E5E),
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
