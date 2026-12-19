@@ -9,7 +9,7 @@ class EdituserprofilePage extends StatefulWidget {
 }
 
 class _EdituserprofilePageState extends State<EdituserprofilePage> {
-  bool Enable =true;
+  bool Enable = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -603,12 +603,12 @@ class _EdituserprofilePageState extends State<EdituserprofilePage> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      subtitle:  Text(
+                      subtitle: Text(
                         'Pin to quick send tray on home dashboard',
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 12,
                           color: Color(0xFF3C4A3D),
-                         // fontWeight: FontWeight.w700,
+                          // fontWeight: FontWeight.w700,
                         ),
                       ),
                       trailing: Switch(
@@ -630,12 +630,12 @@ class _EdituserprofilePageState extends State<EdituserprofilePage> {
                         width: 34.94,
                         height: 40,
                         decoration: BoxDecoration(
-                          color: Color(0xFFEDDF81),
+                          color: Color(0xFFACDDB4),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
-                          Icons.star,
-                          color: Color(0xFF695F00),
+                          Icons.notifications_active_outlined,
+                          color: Color(0xFF006D33),
                           size: 22,
                         ),
                       ),
@@ -647,7 +647,7 @@ class _EdituserprofilePageState extends State<EdituserprofilePage> {
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      subtitle:  Text(
+                      subtitle: Text(
                         'Push alerts when money arrives from \$sarahj',
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 12,
@@ -670,6 +670,135 @@ class _EdituserprofilePageState extends State<EdituserprofilePage> {
                     ),
                   ],
                 ),
+              ),
+              SizedBox(height: 8),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: Color(0xFFEEEEEE),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Container(
+                        width: 34.94,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Color(0xFFFFFFFF),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.swap_horiz_outlined,
+                          color: Color(0xFF1A1C1C),
+                          size: 22,
+                        ),
+                      ),
+                      title: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '14 Lifetime',
+                            style: GoogleFonts.hankenGrotesk(
+                              fontSize: 18,
+                              color: Color(0xFF1A1C1C),
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          Text(
+                            'Transactions',
+                            style: GoogleFonts.hankenGrotesk(
+                              fontSize: 18,
+                              color: Color(0xFF1A1C1C),
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      subtitle: Text(
+                        r'Last activity: $42.50 dinner split yesterday',
+                        style: GoogleFonts.hankenGrotesk(
+                          fontSize: 12,
+                          color: Color(0xFF3C4A3D),
+                          // fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'History',
+                            style: GoogleFonts.hankenGrotesk(
+                              fontSize: 12,
+                              color: const Color(0xFF006D33),
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.arrow_forward_ios_outlined,
+                            color: Color(0xFF006D33),
+                            size: 14,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20),
+              Column(
+                children: [
+                  TextButton.icon(
+                    onPressed: () {},
+                    icon: Icon(
+                      Icons.block,
+                      color: Color(0xFFBA1A1A),
+                      size: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    label: Text(
+                      'Remove or Block Contact',
+                      style: GoogleFonts.hankenGrotesk(
+                        fontSize: 16,
+                        color: const Color(0xFFBA1A1A),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+
+                  Text(
+                    'Blocking stops future split requests and payments.',
+                    style: GoogleFonts.jetBrainsMono(
+                      fontSize: 14,
+                      color: const Color(0xFF3C4A3D),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  SizedBox(height: 24,),
+                  ElevatedButton.icon(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)
+                        ),
+                        fixedSize: Size(350,76),
+                        backgroundColor: Color(0xFFFAE500)
+
+                    ),
+                    icon: Icon(Icons.check,fontWeight: FontWeight.bold,color: Color(0xFF1F1C00),size: 22,),
+                    label: Text(
+                      'Save Changes',
+                      style: GoogleFonts.hankenGrotesk(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF1F1C00),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
