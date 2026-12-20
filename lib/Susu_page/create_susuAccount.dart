@@ -1094,6 +1094,78 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                       ),
                     ),
                   ),
+
+                  Container(
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          children: [
+                            Text(
+                              'Pool\nMembers',
+                              style: GoogleFonts.hankenGrotesk(
+                                color: Color(0xFF1A1C1C),
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {},
+                              style: TextButton.styleFrom(
+                                backgroundColor: Color(0xFFE8E8E8),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusGeometry.circular(
+                                    12,
+                                  ),
+                                ),
+                              ),
+
+                              child: Text(
+                                '4 / 8\nAdded',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF3C4A3D),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {},
+                              style: TextButton.styleFrom(
+                                backgroundColor: Color(0xFFE8E8E8),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusGeometry.circular(
+                                    12,
+                                  ),
+                                ),
+                              ),
+
+                              child: Text(
+                                'Max\n10',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF3C4A3D),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            TextButton.icon(
+                              onPressed: () {},
+                              icon: Icon(Icons.link, color: Color(0xFF006D33)),
+                              label: Text(
+                                '4 / 8\nAdded',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF006D33),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                   Container(
                     width: 350,
                     padding: EdgeInsets.only(top: 24),
@@ -1265,7 +1337,7 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 10,),
+                  SizedBox(height: 10),
                   Container(
                     width: 350,
                     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
@@ -1368,9 +1440,12 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Color(0xFFE8E8E8),
                                 shape: RoundedRectangleBorder(),
-                                fixedSize: Size(165, 24)
+                                fixedSize: Size(165, 24),
                               ),
-                              icon: Icon(Icons.message_outlined,color: Color(0xFF006D33),),
+                              icon: Icon(
+                                Icons.message_outlined,
+                                color: Color(0xFF006D33),
+                              ),
                               label: Text(
                                 'WhatsApp',
                                 style: GoogleFonts.hankenGrotesk(
@@ -1382,11 +1457,14 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                             ElevatedButton.icon(
                               onPressed: () {},
                               style: ElevatedButton.styleFrom(
-                                  backgroundColor: Color(0xFFE8E8E8),
-                                  shape: RoundedRectangleBorder(),
-                                  fixedSize: Size(165, 24)
+                                backgroundColor: Color(0xFFE8E8E8),
+                                shape: RoundedRectangleBorder(),
+                                fixedSize: Size(165, 24),
                               ),
-                              icon: Icon(Icons.sms_outlined,color: Color(0xFF5E5E5E),),
+                              icon: Icon(
+                                Icons.sms_outlined,
+                                color: Color(0xFF5E5E5E),
+                              ),
                               label: Text(
                                 'SMS',
                                 style: GoogleFonts.hankenGrotesk(
