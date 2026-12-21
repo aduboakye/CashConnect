@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -421,7 +423,6 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                             name: 'Elena',
                             image: 'images/border.png',
                             subtext: '2',
-
                           ),
                           susumember(
                             name: 'Michael',
@@ -469,6 +470,7 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   Icon(Icons.view_day_outlined, color: Color(0xFF006D33)),
                 ],
               ),
+              SizedBox(height: 12,),
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -833,6 +835,575 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                     ),
                   ],
                 ),
+              ),
+              SizedBox(height: 24),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+
+                  children: [
+                    Column(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFAE500),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Center(
+                            child: Text(
+                              '3',
+                              style: GoogleFonts.jetBrainsMono(
+                                color: Color(0xFF1F1C00),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: VerticalDivider(
+                            width: 20,
+                            thickness: 1,
+                            color: Color(0xFF3C4A3D),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Container(
+                      width: 320,
+                      padding: EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFFFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      'Nov 08, 2024',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    SizedBox(width: 3),
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFFCDBC00),
+
+                                        //borderRadius: BorderRadius.circular(12),
+                                        shape: BoxShape.rectangle,
+                                      ),
+                                      child: Text(
+                                        'HOLIDAY PREP',
+                                        style: GoogleFonts.hankenGrotesk(
+                                          color: Color(0xFF524B00),
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              /* Container(
+                                padding: EdgeInsets.symmetric(horizontal: 8),
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFEEEEEE),
+                                  borderRadius: BorderRadius.circular(4),
+                                  shape: BoxShape.rectangle,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.swap_vert,
+                                      color: Color(0xFF1A1C1C),
+                                      size: 12,
+                                    ),
+                                    SizedBox(width: 2),
+                                    Text(
+                                      'Reorder',
+                                      style: GoogleFonts.hankenGrotesk(
+                                        color: Color(0xFF1A1C1C),
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),*/
+                              Text(
+                                'Hand #3',
+                                style: GoogleFonts.hankenGrotesk(
+                                  color: Color(0xFF695F00),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.asset('images/border.png'),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Slot Available',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF1A1C1C),
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Elena, Michael, or\nDavid',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '+\$500.00',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF1A1C1C),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+
+                  children: [
+                    Column(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFE2E2E2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Center(
+                            child: Text(
+                              '4',
+                              style: GoogleFonts.jetBrainsMono(
+                                color: Color(0xFF3C4A3D),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: VerticalDivider(
+                            width: 20,
+                            thickness: 1,
+                            color: Color(0xFF3C4A3D),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Container(
+                      width: 320,
+                      padding: EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFFFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      'Nov 08, 2024',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    SizedBox(width: 3),
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Color(0xABE2E2E2),
+                                        //borderRadius: BorderRadius.circular(12),
+                                        shape: BoxShape.rectangle,
+                                      ),
+                                      child: Text(
+                                        'CYCLE 4',
+                                        style: GoogleFonts.hankenGrotesk(
+                                          color: Color(0xFF3C4A3D),
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Text(
+                                'Hand #4',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF3C4A3D),
+                                  fontSize: 12,
+                                  //fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.asset('images/border.png'),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Slot Unassigned',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 16,
+                                      //fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Estimated Disbursal: Dec 27',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 8),
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFEEEEEE),
+                                  borderRadius: BorderRadius.circular(4),
+                                  shape: BoxShape.rectangle,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.add,
+                                      color: Color(0xFF1A1C1C),
+                                      size: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    SizedBox(width: 2),
+                                    Text(
+                                      'Assign',
+                                      style: GoogleFonts.hankenGrotesk(
+                                        color: Color(0xFF1A1C1C),
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+
+                  children: [
+                    Column(
+                      children: [
+                        Container(
+                          width: 32,
+                          height: 32,
+                          decoration: BoxDecoration(
+                            color: Color(0xFFE2E2E2),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.emoji_events_outlined,
+                              size: 16,
+                              color: Color(0xFF695F00),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: VerticalDivider(
+                            width: 20,
+                            thickness: 1,
+                            color: Color(0xFF3C4A3D),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 8),
+                    Container(
+                      width: 320,
+                      padding: EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Color(0xFFFFFFFF),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      'Nov 08, 2024',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    SizedBox(width: 3),
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Color(0xFFCDBC00),
+                                        //borderRadius: BorderRadius.circular(12),
+                                        shape: BoxShape.rectangle,
+                                      ),
+                                      child: Text(
+                                        'FINAL HAND',
+                                        style: GoogleFonts.hankenGrotesk(
+                                          color: Color(0xFF524B00),
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Text(
+                                'Hand #5',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF3C4A3D),
+                                  fontSize: 12,
+                                  //fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 4),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.asset('images/border.png'),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Slot Unassigned',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 16,
+                                      //fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    'Complete pool cycle',
+                                    style: GoogleFonts.hankenGrotesk(
+                                      color: Color(0xFF3C4A3D),
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 8),
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFEEEEEE),
+                                  borderRadius: BorderRadius.circular(4),
+                                  shape: BoxShape.rectangle,
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.add,
+                                      color: Color(0xFF1A1C1C),
+                                      size: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    SizedBox(width: 2),
+                                    Text(
+                                      'Assign',
+                                      style: GoogleFonts.hankenGrotesk(
+                                        color: Color(0xFF1A1C1C),
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 24, horizontal: 25),
+                decoration: BoxDecoration(
+                  color: Color(0xFFEEEEEE),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Container(
+                    width: 32,
+                    height: 34,
+                    decoration: BoxDecoration(
+                      color: Color(0xFF85A68D),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      Icons.verified_user_outlined,
+                      color: Color(0xFF006D33),
+                      size: 18,
+                    ),
+                  ),
+                  title: Text(
+                    'ROTATION LOCK GUARANTEE',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF1A1C1C),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  subtitle: Text(
+                    r'Once confirmed, dates are secured  in smart escrow. Funds auto- disburse at 9:00 AM on scheduled Fridays without delays or disputes.',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF3C4A3D),
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 24),
+              ElevatedButton.icon(
+                onPressed: () {},
+                icon: Icon(Icons.arrow_forward, color: Colors.black),
+                iconAlignment: IconAlignment.end,
+                style: ElevatedButton.styleFrom(
+                  fixedSize: Size(350, 60),
+                  backgroundColor: Color(0xFFFAE500),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+                label: Text(
+                  'Confirm Schedule',
+                  style: TextStyle(color: Colors.black, fontSize: 20),
+                ),
+              ),
+              SizedBox(height: 12,),
+              GestureDetector(
+                onTap: (){},
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.auto_awesome, color: Color(0xFF006D33),size: 16,),
+                    SizedBox(width: 3,),
+                    Text(
+                      'Auto-Assign Remaining 3 Slots',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF006D33),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 12,),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.lock_outline_rounded, color: Color(0xFF3C4A3D),size: 12,),
+                  Text(
+                    '256-Bit Bank-Grade Escrow • FDIC Insured Partner Bank',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF3C4A3D),
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
