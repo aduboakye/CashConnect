@@ -15,7 +15,11 @@ class _EdituserprofilePageState extends State<EdituserprofilePage> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            setState(() {
+              Navigator.pop(context);
+            });
+          },
           icon: Icon(Icons.arrow_back),
           color: Color(0xFF1A1C1C),
         ),

@@ -1,5 +1,6 @@
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpay_request_page.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/editUserProfile_page.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/scaning_page.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/scheduleAutopay_page.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/splitpayment_page.dart';
@@ -182,7 +183,11 @@ class _ReceivertransferPageState extends State<ReceivertransferPage> {
         centerTitle: true,
         actions: [
           TextButton(
-            onPressed: () {},
+            onPressed: () {
+              setState(() {
+                Navigator.push(context, MaterialPageRoute(builder: (context)=> const EdituserprofilePage()));
+              });
+            },
             child: Text(
               'Edit',
               style: GoogleFonts.hankenGrotesk(

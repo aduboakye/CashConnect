@@ -596,16 +596,17 @@ class _CashpaytransferdashboardState extends State<Cashpaytransferdashboard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: false,
-
-        title: Container(
+        //automaticallyImplyLeading: false,
+        leadingWidth: double.infinity,
+        leading: Container(
           width: 390,
-          height: 80,
-          padding: EdgeInsets.only(bottom: 16, top: 16, right: 20, left: 13),
+          //height: 90,
+          padding: EdgeInsets.only( top: 16, right: 20, left: 13),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
                     onPressed: () {
