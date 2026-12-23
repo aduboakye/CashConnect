@@ -859,6 +859,7 @@ class _ManagemembersState extends State<Managemembers> {
               ],
             ),
           ),
+              SizedBox(height: 8,),
               Memember(
                 image: 'images/border.png',
                 name: 'Elena Rodriguez',
