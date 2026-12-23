@@ -3,6 +3,7 @@ import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytic
 import 'package:cashconnect_fanancial_suite/Messaging%20and%20support/messaging_page.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/assignPayoutorder.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/inviteMembers.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/manageMembers.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuContribution_page.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuHub_homepage.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuRotation_page.dart';
@@ -68,7 +69,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const CashpayDashboard(),
+      home: const Managemembers(),
     );
   }
 }
