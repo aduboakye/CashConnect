@@ -1332,29 +1332,99 @@ class _ManagemembersState extends State<Managemembers> {
                             child: Icon(Icons.shield, color: Color(0xFF005627)),
                           ),
                         ),
-                        SizedBox(width: 5,),
+                        SizedBox(width: 5),
                         Expanded(
                           child: Text(
                             'Admin Controls & Escrow Rules',
                             style: GoogleFonts.hankenGrotesk(
                               fontWeight: FontWeight.w700,
                               color: Color(0xFF1A1C1C),
-                              fontSize: 20
+                              fontSize: 20,
                             ),
                           ),
                         ),
                       ],
                     ),
 
-             Text(
-              'Removing a member with locked escrow funds will automatically reassign their slot to the pool reserve and trigger a pro-rata refund back to their verified bank ccount.',
-              style: GoogleFonts.hankenGrotesk(
-                  color: Color(0xFF3C4A3D),
-                  fontSize: 16
-              ),
-            ),
-
+                    Text(
+                      'Removing a member with locked escrow funds will automatically reassign their slot to the pool reserve and trigger a pro-rata refund back to their verified bank ccount.',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF3C4A3D),
+                        fontSize: 16,
+                      ),
+                    ),
+                    Material(
+                      color: Color(0xFFEEEEEE),
+                      child: InkWell(
+                        onTap: (){},
+                        child: Center(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'View Susu Contract Terms',
+                                style: GoogleFonts.hankenGrotesk(
+                                  fontWeight: FontWeight.bold,
+                                  color: Color(0xFF006D33),
+                                  fontSize: 12,
+                                ),
+                              ),
+                              Icon(Icons.arrow_forward,color: Color(0xFF006D33),)
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
                   ],
+                ),
+              ),
+              SizedBox(height: 8,),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  fixedSize: const Size(348, 60),
+                  backgroundColor: const Color(0xFFFAE500),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                //iconAlignment: IconAlignment.end,
+
+                child:  Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.person_add_alt,
+                      size: 20,
+                      color: Color(0xFF1A1C1C),
+                    ),
+                    SizedBox(width: 4,),
+                    Text(
+                      'Add Pool Member',
+                      style: GoogleFonts.hankenGrotesk(
+                        fontSize: 20,
+                        color: const Color(0xFF1F1C00),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(width: 4,),
+
+                    const Icon(
+                      Icons.arrow_forward,
+                      size: 20,
+                      color: Color(0xFF1A1C1C),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 12,),
+              Text(
+                'Slot #5 awaits confirmation • Max 5 pool members',
+                style: GoogleFonts.jetBrainsMono(
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF5E5E5E),
+                  fontSize: 12,
                 ),
               ),
             ],
