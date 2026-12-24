@@ -240,12 +240,17 @@ class _ReceivertransferPageState extends State<ReceivertransferPage> {
                                 padding: EdgeInsets.only(bottom: 24),
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12),
-                                  child: Image.asset('images/profile.png'),
+                                  child: Image.asset(
+                                    'images/userprofile.png',
+                                    width: double.infinity,
+                                    height: double.infinity,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                               Positioned(
-                                left: 100,
-                                bottom: 25,
+                                left: 105,
+                                bottom: 20,
 
                                 child: Icon(
                                   Icons.circle,
@@ -266,7 +271,7 @@ class _ReceivertransferPageState extends State<ReceivertransferPage> {
                           onPressed: () {},
                           icon: Icon(Icons.circle, color: Color(0xFF006D33)),
                           label: Text(
-                            'Active',
+                            'Active Now',
                             style: GoogleFonts.hankenGrotesk(
                               fontSize: 12,
                               color: Color(0xFF1A1C1C),
@@ -367,12 +372,17 @@ class _ReceivertransferPageState extends State<ReceivertransferPage> {
                                     padding: EdgeInsets.only(bottom: 24),
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(12),
-                                      child: Image.asset('images/profile.png'),
+                                      child: Image.asset(
+                                        'images/userprofile.png',
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
                                   Positioned(
-                                    left: 100,
-                                    bottom: 25,
+                                    left: 105,
+                                    bottom: 20,
 
                                     child: Container(
                                       width: 24,
