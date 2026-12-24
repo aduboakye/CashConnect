@@ -1480,12 +1480,7 @@ class _CashpaytransferdashboardState extends State<Cashpaytransferdashboard> {
                                 selectedMember = 0;
                                 selectedcashpayMember = null;
                                 selectedRecipientName = 'Sarah';
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => TransferkeyboardPage(),
-                                  ),
-                                );
+                                
                               });
                             },
                           ),

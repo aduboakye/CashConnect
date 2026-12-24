@@ -730,7 +730,7 @@ class _ReceivertransferPageState extends State<ReceivertransferPage> {
                                       ),
                                     ),
                                     Text(
-                                      'Share Card',
+                                      'Scan Code',
                                       style: GoogleFonts.hankenGrotesk(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 12,

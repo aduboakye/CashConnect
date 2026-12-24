@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/RequestScanningPage.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
@@ -94,6 +95,14 @@ class _ScaningPageState extends State<ScaningPage> {
                 setState(() {
                   selectedint = index;
                 });
+                if (index == 1) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const Requestscanningpage(),
+                    ),
+                  );
+                }
               },
               icon: Icon(
                 scannericons[index],
