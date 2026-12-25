@@ -20,6 +20,7 @@ class _CustommultiplePaymentState extends State<CustommultiplePayment> {
     '5',
     '6',
     '7',
+    '8',
     '9',
     '0',
     '.',
