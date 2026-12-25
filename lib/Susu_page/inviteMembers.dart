@@ -265,7 +265,9 @@ class _InvitemembersState extends State<Invitemembers> {
           const SizedBox(width: 4),
 
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+
+            },
             style: IconButton.styleFrom(
               padding: EdgeInsets.zero,
               minimumSize: const Size(20, 20),
@@ -286,7 +288,9 @@ class _InvitemembersState extends State<Invitemembers> {
         leading: Padding(
           padding: const EdgeInsets.all(8.0),
           child: TextButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pop(context);
+            },
             style: TextButton.styleFrom(
               shape: CircleBorder(),
               backgroundColor: Color(0xFFE5E7EB),

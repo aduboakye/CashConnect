@@ -206,9 +206,12 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leadingWidth: 220,
-
-        leading: Padding(
+        //leadingWidth: 220,
+        leading: IconButton(onPressed: (){
+          Navigator.pop(context);
+        }, icon: Icon(Icons.arrow_back)),
+centerTitle: false,
+        title: Padding(
           padding: const EdgeInsets.only(left: 16),
           child: Row(
             children: [
