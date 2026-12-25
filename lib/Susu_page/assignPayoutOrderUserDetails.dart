@@ -14,6 +14,64 @@ class Assignpayoutorderuserdetails extends StatefulWidget {
 
 class _AssignpayoutorderuserdetailsState
     extends State<Assignpayoutorderuserdetails> {
+  Widget susuMembers({
+    required String name,
+    String? image,
+    String? Profilename,
+    Color? color,
+    required String due
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 48,
+          height: 48,
+          alignment: Alignment.center,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: image != null
+              ? Image.asset(
+            image,
+            width: 48,
+            height: 48,
+            fit: BoxFit.cover,
+          )
+              : Text(
+            Profilename ?? '',
+            style: GoogleFonts.hankenGrotesk(
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+
+        const SizedBox(height: 4),
+
+        Text(
+          name,
+          style: GoogleFonts.hankenGrotesk(
+            color: const Color(0xFF1A1C1C),
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        SizedBox(height: 5,),
+        Text(
+          due,
+          style: GoogleFonts.hankenGrotesk(
+            color: const Color(0xFF3C4A3D),
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
   List<String> options = [
     'All Events',
     'Contributions (2)',
@@ -959,9 +1017,12 @@ class _AssignpayoutorderuserdetailsState
                         ),
                       ],
                     ),
-                    SizedBox(height: 12,),
+                    SizedBox(height: 12),
                     Container(
-                      padding: EdgeInsets.symmetric(vertical: 12,horizontal: 12),
+                      padding: EdgeInsets.symmetric(
+                        vertical: 12,
+                        horizontal: 12,
+                      ),
                       decoration: BoxDecoration(
                         color: Color(0xFFFFFFFF),
                         borderRadius: BorderRadius.circular(4),
@@ -995,7 +1056,7 @@ class _AssignpayoutorderuserdetailsState
                                 style: GoogleFonts.hankenGrotesk(
                                   color: const Color(0xFF3C4A3D),
                                   fontSize: 12,
-                                  fontWeight: FontWeight.bold
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                               Text(
@@ -1013,9 +1074,9 @@ class _AssignpayoutorderuserdetailsState
                               Text(
                                 'Target Account',
                                 style: GoogleFonts.hankenGrotesk(
-                                    color: const Color(0xFF3C4A3D),
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700
+                                  color: const Color(0xFF3C4A3D),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
@@ -1023,28 +1084,28 @@ class _AssignpayoutorderuserdetailsState
                                 style: GoogleFonts.jetBrainsMono(
                                   color: const Color(0xFF3C4A3D),
                                   fontSize: 12,
-                                    fontWeight: FontWeight.bold
-
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ],
-                          )
+                          ),
                         ],
                       ),
                     ),
-                    SizedBox(height: 12,),
-                    Row(children: [
-                      Icon(Icons.lock,color: Color(0xFF006D33),size: 14,),
-                      Text(
-                        'Funds secured in Susu smart pool reserve',
-                        style: GoogleFonts.jetBrainsMono(
+                    SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Icon(Icons.lock, color: Color(0xFF006D33), size: 14),
+                        Text(
+                          'Funds secured in Susu smart pool reserve',
+                          style: GoogleFonts.jetBrainsMono(
                             color: Color(0xFF006D33),
                             fontSize: 12,
-                            fontWeight: FontWeight.w700
-
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                    ],)
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -1080,7 +1141,7 @@ class _AssignpayoutorderuserdetailsState
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  subtitle:  Text(
+                  subtitle: Text(
                     'Scheduled Automatic Debit',
                     style: GoogleFonts.hankenGrotesk(
                       color: const Color(0xFF3C4A3D),
@@ -1130,10 +1191,7 @@ class _AssignpayoutorderuserdetailsState
                       color: Color(0xFFE8E8E8),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(
-                      Icons.flag_outlined,
-                      color: Color(0xFF3C4A3D),
-                    ),
+                    child: Icon(Icons.flag_outlined, color: Color(0xFF3C4A3D)),
                   ),
                   title: Text(
                     'Final Rotation Close',
@@ -1143,7 +1201,7 @@ class _AssignpayoutorderuserdetailsState
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  subtitle:  Text(
+                  subtitle: Text(
                     'Cycle 5 of 5 · Pool Complete',
                     style: GoogleFonts.hankenGrotesk(
                       color: const Color(0xFF3C4A3D),
@@ -1171,6 +1229,162 @@ class _AssignpayoutorderuserdetailsState
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ),
+              SizedBox(height: 24),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Color(0xFFFFFFFF),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment:  MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Rotation Circle Hand Mates',
+                          style: GoogleFonts.hankenGrotesk(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 20,
+                            color: Color(0xFF1A1C1C),
+                          ),
+                        ),
+                        Text(
+                          '5 Members',
+                          style: GoogleFonts.hankenGrotesk(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 12,
+                            color: Color(0xFF006D33),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        susuMembers(
+                          name: 'Sarah',
+                          image: 'images/border.png',
+                          due: 'Hand #1'
+                        ),
+                        SizedBox(width: 4,),
+                        susuMembers(
+                          name: 'Michael',
+                          Profilename: 'MJ',
+                          color: Colors.purple,
+                          due: 'Hand #2'
+                        ),
+                        SizedBox(width: 4,),
+                        susuMembers(
+                          name: 'Michael',
+                          Profilename: 'MJ',
+                          color: Colors.purple,
+                          due: 'Hand #3'
+                        ),
+                        SizedBox(width: 4,),
+
+                        susuMembers(
+                          name: 'Sarah',
+                          image: 'images/border.png',
+                          due: 'Hand #4'
+                        ),
+                        SizedBox(width: 4,),
+                        susuMembers(
+                          name: 'Michael',
+                          Profilename: 'MJ',
+                          color: Colors.purple,
+                          due: 'Hand #5'
+                        ),
+                      ],
+                    ),
+
+                  ],
+                ),
+              ),
+              SizedBox(height: 48,),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFFFAE500),
+                    fixedSize: Size(350, 56),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Center(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Download Member Statement",
+                          style: GoogleFonts.hankenGrotesk(
+                            fontSize: 20,
+                            color: Color(0xFF1F1C00),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+
+                        Icon(
+                          Icons.file_download,
+                          size: 16,
+                          color: Color(0xFF1F1C00),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 12),
+              Center(
+                child: ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color(0xFFEEEEEE),
+                    fixedSize: Size(350, 56),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Center(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.gavel_outlined,
+                          size: 16,
+                          color: Color(0xFF1F1C00),
+                        ),
+                        Text(
+                          "View Susu Pool Agreement & Rules",
+                          style: GoogleFonts.hankenGrotesk(
+                            fontSize: 16,
+                            color: Color(0xFF1F1C00),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(width: 8),
+
+
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 12,),
+              TextButton.icon(
+                onPressed: null,
+                icon: Icon(Icons.lock_outline,color: Color(0xFF6C7B6C),),
+                label: Text(
+                  textAlign: TextAlign.center,
+                  '256-Bit FDIC Insured Escrow Custody',
+                  style: GoogleFonts.hankenGrotesk(
+                    color: Color(0xFF6C7B6C),
+                    fontSize: 11,
                   ),
                 ),
               ),
