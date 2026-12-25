@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:cashconnect_fanancial_suite/Susu_page/create_susuAccount.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/shareLink.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuContribution_page.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuRotation_page.dart';
 import 'package:flutter/material.dart';
@@ -473,35 +474,48 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                       ),
                     ),
                   ),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 7.5),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFE8E8E8),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.person_add_alt,
-                              color: Color(0xFF1F1C00),
-                              size: 28,
+                  GestureDetector(
+                    onTap: (){
+                      showModalBottomSheet(
+                        isScrollControlled: true,
+                          clipBehavior: Clip.antiAlias,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(24),
                             ),
                           ),
-                        ),
-                        SizedBox(height: 5),
-                        Text(
-                          r'Invite Circle',
-                          style: GoogleFonts.hankenGrotesk(
-                            color: Color(0xFF3C4A3D),
-                            fontSize: 12,
-                            //fontWeight: FontWeight.bold,
+                          context: context, builder: (context)=>Sharelink());
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 7.5),
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE8E8E8),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.person_add_alt,
+                                color: Color(0xFF1F1C00),
+                                size: 28,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                          SizedBox(height: 5),
+                          Text(
+                            r'Invite Circle',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFF3C4A3D),
+                              fontSize: 12,
+                              //fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

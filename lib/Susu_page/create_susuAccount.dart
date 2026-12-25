@@ -1,5 +1,6 @@
 import 'package:cashconnect_fanancial_suite/Susu_page/inviteMembers.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/manageMembers.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/shareLink.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/tagetPayout.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -1178,7 +1179,17 @@ centerTitle: false,
                               ),
                             ),
                             TextButton.icon(
-                              onPressed: () {},
+                              onPressed: () {
+                                showModalBottomSheet(
+                                    isScrollControlled: true,
+                                    clipBehavior: Clip.antiAlias,
+                                    shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(24),
+                                      ),
+                                    ),
+                                    context: context, builder: (context)=>  const Sharelink());
+                              },
                               icon: Icon(Icons.link, color: Color(0xFF006D33)),
                               label: Text(
                                 '4 / 8\nAdded',
