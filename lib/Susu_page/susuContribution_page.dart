@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Susu_page/susuTransfer.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -8,9 +9,13 @@ class SusucontributionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
+        leading: IconButton(onPressed: () {
+          Navigator.pop(context);
+        }, icon: Icon(Icons.arrow_back)),
         title: TextButton.icon(
-          onPressed: () {},
+          onPressed: () {
+
+          },
           iconAlignment: IconAlignment.end,
           icon: Icon(Icons.lock_outline, color: Color(0xFF006D33), size: 16),
           label: Text(
@@ -559,7 +564,7 @@ class SusucontributionPage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  
+
                                   Text(
                                     'Request from All',
                                     textAlign: TextAlign.center,
@@ -570,26 +575,31 @@ class SusucontributionPage extends StatelessWidget {
                               ),
                             ),
                           ),
-                          Container(
-                            decoration: BoxDecoration(
-                              color: Color(0xFFEEEEEE),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
+                          GestureDetector(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=>Susutransfer()));
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Color(0xFFEEEEEE),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
 
-                            child: Center(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text('Custom'),
-                                  Text(
-                                    'Any value',
-                                    style: GoogleFonts.jetBrainsMono(
-                                      color: Color(0xFF006D33),
-                                      fontSize: 14,
+                              child: Center(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text('Custom'),
+                                    Text(
+                                      'Any value',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF006D33),
+                                        fontSize: 14,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
                           ),

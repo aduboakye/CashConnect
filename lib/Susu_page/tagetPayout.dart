@@ -235,7 +235,9 @@ class _TagetpayoutState extends State<Tagetpayout> {
                     ),
                     child: Center(
                       child: IconButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
                         padding: EdgeInsets.zero,
                         icon: Icon(
                           Icons.close,

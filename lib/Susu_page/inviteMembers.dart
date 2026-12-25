@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Susu_page/assignPayoutorder.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -348,7 +349,9 @@ class _InvitemembersState extends State<Invitemembers> {
             mainAxisSize: MainAxisSize.min,
             children: [
               ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Assignpayoutorder()));
+                },
                 style: ElevatedButton.styleFrom(
                   fixedSize: const Size(348, 60),
                   backgroundColor: const Color(0xFFFAE500),

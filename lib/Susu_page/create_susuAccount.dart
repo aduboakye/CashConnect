@@ -1,3 +1,6 @@
+import 'package:cashconnect_fanancial_suite/Susu_page/inviteMembers.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/manageMembers.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/tagetPayout.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -1046,42 +1049,59 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                                         ),
                                       ),
                                       const SizedBox(height: 7),
-                                      Container(
-                                        height: 60,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 8,
-                                        ),
-                                        color: const Color(0x4DE2E2E2),
-                                        child: Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                'Nov 30,\n2024',
-                                                style:
-                                                    GoogleFonts.jetBrainsMono(
-                                                      color: const Color(
-                                                        0xFFF0F1F1,
-                                                      ),
-                                                      fontSize: 14,
-                                                    ),
+                                      GestureDetector(
+                                        onTap: () {
+                                          showModalBottomSheet(
+                                            context: context,
+                                            isScrollControlled: true,
+                                            shape: const RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.vertical(
+                                                top: Radius.circular(24),
                                               ),
                                             ),
-                                            SizedBox(
-                                              width: 32,
-                                              height: 48,
-                                              child: IconButton(
-                                                padding: EdgeInsets.zero,
-                                                onPressed: () {},
-                                                icon: const Icon(
-                                                  Icons.calendar_month_outlined,
-                                                  color: Color(0xFFF0F1F1),
-                                                  size: 20,
+                                            clipBehavior: Clip.antiAlias,
+                                            builder: (context) {
+                                              return const Tagetpayout();
+                                            },
+                                          );
+                                        },
+                                        child: Container(
+                                          height: 60,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                          ),
+                                          color: const Color(0x4DE2E2E2),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  'Nov 30,\n2024',
+                                                  style:
+                                                      GoogleFonts.jetBrainsMono(
+                                                        color: const Color(
+                                                          0xFFF0F1F1,
+                                                        ),
+                                                        fontSize: 14,
+                                                      ),
                                                 ),
                                               ),
-                                            ),
-                                          ],
+                                              SizedBox(
+                                                width: 32,
+                                                height: 48,
+                                                child: IconButton(
+                                                  padding: EdgeInsets.zero,
+                                                  onPressed: () {},
+                                                  icon: const Icon(
+                                                    Icons.calendar_month_outlined,
+                                                    color: Color(0xFFF0F1F1),
+                                                    size: 20,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -1101,12 +1121,17 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
-                            Text(
-                              'Pool\nMembers',
-                              style: GoogleFonts.hankenGrotesk(
-                                color: Color(0xFF1A1C1C),
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
+                            GestureDetector(
+                        onTap: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=> const Managemembers()));
+                        },
+                    child: Text(
+                                'Pool\nMembers',
+                                style: GoogleFonts.hankenGrotesk(
+                                  color: Color(0xFF1A1C1C),
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                             TextButton(
@@ -1665,7 +1690,9 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
                     child: Padding(
                       padding: EdgeInsets.all(16),
                       child: ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=>Invitemembers()));
+                        },
                         icon: Icon(Icons.arrow_forward, color: Colors.black),
                         iconAlignment: IconAlignment.end,
                         style: ElevatedButton.styleFrom(

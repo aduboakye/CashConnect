@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:cashconnect_fanancial_suite/Susu_page/create_susuAccount.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/susuContribution_page.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/susuRotation_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -312,147 +315,162 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
               Row( 
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 7.5),
-                    child: Column(
-                      children: [
-                        Stack(
-                          clipBehavior: Clip.none,
+                  GestureDetector(
+                    onTap: (){
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>const CreateSusuaccount()));
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 7.5),
+                      child: Column(
+                        children: [
+                          Stack(
+                            clipBehavior: Clip.none,
 
-                          children: [
-                            Container(
-                              width: 56,
-                              height: 56,
-                              decoration: BoxDecoration(
-                                color: Color(0xFFFAE500),
-                                borderRadius: BorderRadius.circular(8),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.15),
-                                    blurRadius: 8,
-                                    spreadRadius: 1,
-                                    offset: const Offset(0, 4),
+                            children: [
+                              Container(
+                                width: 56,
+                                height: 56,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFFAE500),
+                                  borderRadius: BorderRadius.circular(8),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.15),
+                                      blurRadius: 8,
+                                      spreadRadius: 1,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: Center(
+                                  child: Icon(
+                                    Icons.group_add_sharp,
+                                    color: Color(0xFF1F1C00),
+                                    size: 28,
                                   ),
-                                ],
+                                ),
                               ),
-                              child: Center(
-                                child: Icon(
-                                  Icons.group_add_sharp,
+                              Positioned(
+                                top: -18,
+                                right: 0,
+                                child: TextButton.icon(
+                                  onPressed: () {},
+                                  style: TextButton.styleFrom(
+                                    backgroundColor: Color(0xFF006D33),
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    minimumSize: Size.zero,
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 3,
+                                      vertical: 3,
+                                    ),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                  ),
+
+                                  label: Text(
+                                    'ROSCA',
+                                    style: GoogleFonts.jetBrainsMono(
+                                      color: Color(0xFFFFFFFF),
+                                      fontSize: 9,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 5),
+                          Text(
+                            r'Create Susu',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFF1A1C1C),
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: (){
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=> const SusucontributionPage()));
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 7.5),
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF006D33),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Center(
+                              child: Container(
+                                width: 24,
+                                height: 24,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white,
+                                ),
+                                child: const Icon(
+                                  Icons.attach_money,
                                   color: Color(0xFF1F1C00),
-                                  size: 28,
+                                  size: 20,
                                 ),
                               ),
                             ),
-                            Positioned(
-                              top: -18,
-                              right: 0,
-                              child: TextButton.icon(
-                                onPressed: () {},
-                                style: TextButton.styleFrom(
-                                  backgroundColor: Color(0xFF006D33),
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  minimumSize: Size.zero,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 3,
-                                    vertical: 3,
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                ),
-
-                                label: Text(
-                                  'ROSCA',
-                                  style: GoogleFonts.jetBrainsMono(
-                                    color: Color(0xFFFFFFFF),
-                                    fontSize: 9,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 5),
-                        Text(
-                          r'Create Susu',
-                          style: GoogleFonts.hankenGrotesk(
-                            color: Color(0xFF1A1C1C),
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
                           ),
-                        ),
-                      ],
+                          SizedBox(height: 5),
+                          Text(
+                            r'Pay Susu',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFF1A1C1C),
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 7.5),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF006D33),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Container(
-                              width: 24,
-                              height: 24,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.white,
-                              ),
-                              child: const Icon(
-                                Icons.attach_money,
+                  GestureDetector(
+                    onTap: (){
+                      Navigator.push(context, MaterialPageRoute(builder: (context)=>SusurotationPage()));
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 7.5),
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 56,
+                            height: 56,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE8E8E8),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.receipt_long_outlined,
                                 color: Color(0xFF1F1C00),
-                                size: 20,
+                                size: 28,
                               ),
                             ),
                           ),
-                        ),
-                        SizedBox(height: 5),
-                        Text(
-                          r'Pay Hand',
-                          style: GoogleFonts.hankenGrotesk(
-                            color: Color(0xFF1A1C1C),
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 7.5),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFE8E8E8),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.receipt_long_outlined,
-                              color: Color(0xFF1F1C00),
-                              size: 28,
+                          SizedBox(height: 5),
+                          Text(
+                            r'Susu Ledger',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: Color(0xFF3C4A3D),
+                              fontSize: 12,
+                              // fontWeight: FontWeight.bold,
                             ),
                           ),
-                        ),
-                        SizedBox(height: 5),
-                        Text(
-                          r'Susu Ledger',
-                          style: GoogleFonts.hankenGrotesk(
-                            color: Color(0xFF3C4A3D),
-                            fontSize: 12,
-                            // fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   Container(

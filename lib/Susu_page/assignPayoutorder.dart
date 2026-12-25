@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:cashconnect_fanancial_suite/Susu_page/assignPayoutOrderUserDetails.dart';
+import 'package:cashconnect_fanancial_suite/Susu_page/customSusu_Schedule.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -128,7 +130,9 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
         ),
         centerTitle: false,
@@ -660,180 +664,190 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                 ),
               ),
               SizedBox(height: 24),
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
+              GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=>const Assignpayoutorderuserdetails()));
+                },
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
 
-                  children: [
-                    Column(
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: Color(0xFF006D33),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '2',
-                              style: GoogleFonts.jetBrainsMono(
-                                color: Color(0xFFFFFFFF),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                    children: [
+                      Column(
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF006D33),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '2',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFFFFFFFF),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: VerticalDivider(
-                            width: 20,
-                            thickness: 1,
-                            color: Color(0xFF3C4A3D),
+                          Expanded(
+                            child: VerticalDivider(
+                              width: 20,
+                              thickness: 1,
+                              color: Color(0xFF3C4A3D),
+                            ),
                           ),
+                        ],
+                      ),
+                      SizedBox(height: 8),
+                      Container(
+                        width: 320,
+                        padding: EdgeInsets.symmetric(
+                          vertical: 12,
+                          horizontal: 12,
                         ),
-                      ],
-                    ),
-                    SizedBox(height: 8),
-                    Container(
-                      width: 320,
-                      padding: EdgeInsets.symmetric(
-                        vertical: 12,
-                        horizontal: 12,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Color(0xFFFFFFFF),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                child: Row(
+                        decoration: BoxDecoration(
+                          color: Color(0xFFFFFFFF),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  child: Row(
+                                    children: [
+                                      Text(
+                                        'Nov 08, 2024',
+                                        style: GoogleFonts.jetBrainsMono(
+                                          color: Color(0xFF3C4A3D),
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                      SizedBox(width: 3),
+                                      Container(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: Color(0xABE2E2E2),
+                                          //borderRadius: BorderRadius.circular(12),
+                                          shape: BoxShape.rectangle,
+                                        ),
+                                        child: Text(
+                                          'CYCLE 2',
+                                          style: GoogleFonts.hankenGrotesk(
+                                            color: Color(0xFF3C4A3D),
+                                            fontSize: 10,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                GestureDetector(
+                                  onTap: (){
+                                    Navigator.push(context, MaterialPageRoute(builder: (context)=>CustomsusuSchedule()));
+                                  },
+                                  child: Container(
+                                    padding: EdgeInsets.symmetric(horizontal: 8),
+                                    decoration: BoxDecoration(
+                                      color: Color(0xFFEEEEEE),
+                                      borderRadius: BorderRadius.circular(4),
+                                      shape: BoxShape.rectangle,
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Icon(
+                                          Icons.swap_vert,
+                                          color: Color(0xFF1A1C1C),
+                                          size: 12,
+                                        ),
+                                        SizedBox(width: 2),
+                                        Text(
+                                          'Reorder',
+                                          style: GoogleFonts.hankenGrotesk(
+                                            color: Color(0xFF1A1C1C),
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 4),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Image.asset('images/border.png'),
+                                ),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
+                                    Row(
+                                      children: [
+                                        Text(
+                                          'Sarah Jenkins',
+                                          style: GoogleFonts.hankenGrotesk(
+                                            color: Color(0xFF1A1C1C),
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.verified,
+                                          color: Color(0xFF006D33),
+                                          size: 14,
+                                        ),
+                                      ],
+                                    ),
                                     Text(
-                                      'Nov 08, 2024',
+                                      '@sarahj',
                                       style: GoogleFonts.jetBrainsMono(
                                         color: Color(0xFF3C4A3D),
                                         fontSize: 12,
-                                      ),
-                                    ),
-                                    SizedBox(width: 3),
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Color(0xABE2E2E2),
-                                        //borderRadius: BorderRadius.circular(12),
-                                        shape: BoxShape.rectangle,
-                                      ),
-                                      child: Text(
-                                        'CYCLE 2',
-                                        style: GoogleFonts.hankenGrotesk(
-                                          color: Color(0xFF3C4A3D),
-                                          fontSize: 10,
-                                        ),
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                   ],
                                 ),
-                              ),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 8),
-                                decoration: BoxDecoration(
-                                  color: Color(0xFFEEEEEE),
-                                  borderRadius: BorderRadius.circular(4),
-                                  shape: BoxShape.rectangle,
-                                ),
-                                child: Row(
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Icon(
-                                      Icons.swap_vert,
-                                      color: Color(0xFF1A1C1C),
-                                      size: 12,
-                                    ),
-                                    SizedBox(width: 2),
                                     Text(
-                                      'Reorder',
+                                      '+\$500.00',
                                       style: GoogleFonts.hankenGrotesk(
                                         color: Color(0xFF1A1C1C),
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
+                                    Text(
+                                      'Wells Fargo ••••\n1102',
+                                      style: GoogleFonts.jetBrainsMono(
+                                        color: Color(0xFF3C4A3D),
+                                        fontSize: 11,
+                                      ),
+                                    ),
                                   ],
                                 ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 4),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: Image.asset('images/border.png'),
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Text(
-                                        'Sarah Jenkins',
-                                        style: GoogleFonts.hankenGrotesk(
-                                          color: Color(0xFF1A1C1C),
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      Icon(
-                                        Icons.verified,
-                                        color: Color(0xFF006D33),
-                                        size: 14,
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    '@sarahj',
-                                    style: GoogleFonts.jetBrainsMono(
-                                      color: Color(0xFF3C4A3D),
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '+\$500.00',
-                                    style: GoogleFonts.hankenGrotesk(
-                                      color: Color(0xFF1A1C1C),
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Text(
-                                    'Wells Fargo ••••\n1102',
-                                    style: GoogleFonts.jetBrainsMono(
-                                      color: Color(0xFF3C4A3D),
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               SizedBox(height: 24),

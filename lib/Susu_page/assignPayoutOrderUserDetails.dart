@@ -112,7 +112,9 @@ class _AssignpayoutorderuserdetailsState
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
         ),
         centerTitle: false,
