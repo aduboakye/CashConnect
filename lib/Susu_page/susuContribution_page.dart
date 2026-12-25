@@ -58,7 +58,7 @@ class SusucontributionPage extends StatelessWidget {
                       child: Row(
                         children: [
                           TextButton.icon(
-                            onPressed: () {},
+                            onPressed: null,
                             style: TextButton.styleFrom(
                               //fixedSize: Size(104, 20),
                               backgroundColor: Color(0x4DE2E2E2),
@@ -91,7 +91,7 @@ class SusucontributionPage extends StatelessWidget {
                     ),
                     SizedBox(width: 10),
                     TextButton.icon(
-                      onPressed: () {},
+                      onPressed: null,
                       style: TextButton.styleFrom(
                         //fixedSize: Size(104, 20),
                         backgroundColor: Color(0x4DE2E2E2),
@@ -520,35 +520,29 @@ class SusucontributionPage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text('+\$200'),
-                                  Text(
-                                    '\$250 Total',
-                                    style: GoogleFonts.jetBrainsMono(
-                                      color: Color(0xFF006D33),
-                                      fontSize: 14,
-                                    ),
-                                  ),
+                                  Text('+\$200',style: GoogleFonts.jetBrainsMono(color: Color(0xFF1A1C1C),fontSize: 13),),
                                 ],
                               ),
                             ),
                           ),
+
                           Container(
                             decoration: BoxDecoration(
                               color: Color(0xFFEEEEEE),
                               borderRadius: BorderRadius.circular(8),
                             ),
+
                             child: Center(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text('+\$50'),
+                                  Center(child: Text('\$600')),
                                   Text(
-                                    '\$250 Total',
-                                    style: GoogleFonts.jetBrainsMono(
-                                      color: Color(0xFF006D33),
-                                      fontSize: 14,
-                                    ),
+                                    'Pay All Remainder',
+                                    textAlign: TextAlign.center,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ],
                               ),
@@ -565,9 +559,9 @@ class SusucontributionPage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Center(child: Text('\$600')),
+                                  
                                   Text(
-                                    'Pay All Remainder',
+                                    'Request from All',
                                     textAlign: TextAlign.center,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
