@@ -1,3 +1,5 @@
+import 'package:cashconnect_fanancial_suite/Susu_page/susuHub_homepage.dart';
+import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
@@ -281,109 +283,147 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                   ),
                 ),
                 SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      width: 90,
-                      height: 90.4,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF3F3F4),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 46.4,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: Colors.green,
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        width: 90,
+                        height: 90.4,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF3F3F4),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 46.4,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: Colors.green,
+                              ),
+                              child: IconButton(
+                                onPressed: () {},
+                                icon: Icon(Icons.add),
+                              ),
                             ),
-                            child: IconButton(
-                              onPressed: () {},
-                              icon: Icon(Icons.add),
+                            SizedBox(height: 4),
+                            const Text(
+                              'Desposit',
+                              style: TextStyle(fontSize: 12, color: Colors.black),
                             ),
-                          ),
-                          SizedBox(height: 4),
-                          const Text(
-                            'Desposit',
-                            style: TextStyle(fontSize: 12, color: Colors.black),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 20),
-                    Container(
-                      width: 90,
-                      height: 90.4,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF3F3F4),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 46.4,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: const Color(0xFFE2E2E2),
+                      SizedBox(width: 20),
+                      Container(
+                        width: 90,
+                        height: 90.4,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF3F3F4),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 46.4,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: const Color(0xFFE2E2E2),
+                              ),
+                              child: IconButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => Cashpaytransferdashboard(),
+                                    ),
+                                  );
+                                },
+                                icon: Icon(Icons.swap_horiz),
+                              ),
                             ),
-                            child: IconButton(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => Cashpaytransferdashboard(),
-                                  ),
-                                );
-                              },
-                              icon: Icon(Icons.swap_horiz),
+                            SizedBox(height: 4),
+                            const Text(
+                              'Transfer',
+                              style: TextStyle(fontSize: 12, color: Colors.black),
                             ),
-                          ),
-                          SizedBox(height: 4),
-                          const Text(
-                            'Transfer',
-                            style: TextStyle(fontSize: 12, color: Colors.black),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    SizedBox(width: 20),
-                    Container(
-                      width: 90,
-                      height: 90.4,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFF3F3F4),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 46.4,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              color: const Color(0xFFCDBC00),
+                      SizedBox(width: 20),
+                      Container(
+                        width: 90,
+                        height: 90.4,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF3F3F4),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 46.4,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: const Color(0xFFCDBC00),
+                              ),
+                              child: IconButton(
+                                onPressed: () {
+                                  Navigator.push(context, MaterialPageRoute(builder: (context)=> SavingVault()));
+                                },
+                                icon: Icon(Icons.savings),
+                              ),
                             ),
-                            child: IconButton(
-                              onPressed: () {},
-                              icon: Icon(Icons.savings),
+                            SizedBox(height: 4),
+                            const Text(
+                              'Save',
+                              style: TextStyle(fontSize: 12, color: Colors.black),
                             ),
-                          ),
-                          SizedBox(height: 4),
-                          const Text(
-                            'Save',
-                            style: TextStyle(fontSize: 12, color: Colors.black),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                      SizedBox(width: 20),
+                      Container(
+                        width: 90,
+                        height: 90.4,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF3F3F4),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 46.4,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: const Color(0xFF7F9EF3),
+                              ),
+                              child: IconButton(
+                                onPressed: () {
+                                  Navigator.push(context, MaterialPageRoute(builder: (context)=> SusuhubHomepage()));
+                                },
+                                icon: Icon(Icons.diversity_3),
+                              ),
+                            ),
+                            SizedBox(height: 4),
+                            const Text(
+                              'Susu',
+                              style: TextStyle(fontSize: 12, color: Colors.black),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(height: 24),
                 Center(

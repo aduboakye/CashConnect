@@ -19,48 +19,86 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              'CashPay ',
-              style: GoogleFonts.hankenGrotesk(
-                color: Color(0xFF006D33),
-                fontWeight: FontWeight.w900,
+        backgroundColor: Colors.white,
+        toolbarHeight: 80,
+        centerTitle: false,
+        titleSpacing: 0,
+        leadingWidth: 48,
 
-                fontSize: 48,
-              ),
-            ),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: Color(0xFFEEEEEE),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(
-                'Susu Hub',
-                style: GoogleFonts.jetBrainsMono(
-                  color: Color(0xFF3C4A3D),
-                  fontSize: 14,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Color(0xFF1A1C1C),
+          ),
+        ),
+
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                'CashPay',
+                style: GoogleFonts.hankenGrotesk(
+                  color: const Color(0xFF006D33),
+                  fontWeight: FontWeight.w900,
+                  fontSize: 48,
                 ),
               ),
-            ),
-          ],
+
+              const SizedBox(width: 8),
+
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEEEEEE),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  'Susu Hub',
+                  style: GoogleFonts.jetBrainsMono(
+                    color: const Color(0xFF3C4A3D),
+                    fontSize: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        centerTitle: false,
-        actions: [ IconButton(
-          onPressed: () {},
-          icon: Icon(Icons.notifications_outlined, size: 30),
-        ),
-          Container(
-            width: 32,
-            height: 45,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: Color(0xFFFFFFFF),
+
+        actions: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(
+              Icons.notifications_outlined,
+              size: 30,
+              color: Color(0xFF1A1C1C),
             ),
-            child: Image.asset('images/Button.png'),
-          ),],
+          ),
+
+          const SizedBox(width: 4),
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              'images/Button.png',
+              width: 36,
+              height: 36,
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          const SizedBox(width: 16),
+        ],
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20),

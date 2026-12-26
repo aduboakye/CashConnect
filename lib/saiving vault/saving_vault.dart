@@ -55,10 +55,13 @@ class _SavingVaultState extends State<SavingVault> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Row(
           children: [
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pop(context);
+              },
               icon: Icon(Icons.arrow_back, color: Color(0xFF006D33)),
             ),
 
