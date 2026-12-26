@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Bank/transferFund.dart';
 import 'package:cashconnect_fanancial_suite/Bussines%20ads%20hub/bussinesAds_page.dart';
 import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytics_page.dart';
 import 'package:cashconnect_fanancial_suite/Messaging%20and%20support/messaging_page.dart';
@@ -77,7 +78,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  CashpayDashboard(),
+      home: const  Transferfund(),
     );
   }
 }
