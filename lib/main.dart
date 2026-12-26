@@ -29,6 +29,7 @@ import 'package:cashconnect_fanancial_suite/TransferPage/transfer_limit.dart';
 import 'package:cashconnect_fanancial_suite/loans%20and%20credit/loan_and_credit.dart';
 import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/bankdetails.dart';
 import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/bankpage.dart';
+import 'package:cashconnect_fanancial_suite/saiving%20vault/confirmGoal.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/deposit_fund.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/updateGoal.dart';
@@ -75,7 +76,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  CashpayDashboard(),
+      home: const  Confirmgoal(),
     );
   }
 }
