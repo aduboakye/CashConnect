@@ -1058,16 +1058,21 @@ centerTitle: false,
                                           showModalBottomSheet(
                                             context: context,
                                             isScrollControlled: true,
+                                            clipBehavior: Clip.antiAlias,
+                                            backgroundColor: Colors.white,
                                             shape: const RoundedRectangleBorder(
                                               borderRadius: BorderRadius.vertical(
                                                 top: Radius.circular(24),
                                               ),
                                             ),
-                                            clipBehavior: Clip.antiAlias,
                                             builder: (context) {
-                                              return const Tagetpayout();
+                                              return FractionallySizedBox(
+                                                heightFactor: 0.7,
+                                                child: Tagetpayout(),
+                                              );
                                             },
                                           );
+
                                         },
                                         child: Container(
                                           height: 60,
@@ -1180,19 +1185,28 @@ centerTitle: false,
                             ),
                             TextButton.icon(
                               onPressed: () {
-                                showModalBottomSheet(
+
+                                  showModalBottomSheet(
+                                    context: context,
                                     isScrollControlled: true,
                                     clipBehavior: Clip.antiAlias,
+                                    backgroundColor: Colors.white,
                                     shape: const RoundedRectangleBorder(
                                       borderRadius: BorderRadius.vertical(
                                         top: Radius.circular(24),
                                       ),
                                     ),
-                                    context: context, builder: (context)=>  const Sharelink());
-                              },
+                                    builder: (context) {
+                                      return FractionallySizedBox(
+                                        heightFactor: 0.7,
+                                        child: Sharelink(),
+                                      );
+                                    },
+                                  );
+                                },
                               icon: Icon(Icons.link, color: Color(0xFF006D33)),
                               label: Text(
-                                '4 / 8\nAdded',
+                                'Quick Link',
                                 style: GoogleFonts.jetBrainsMono(
                                   color: Color(0xFF006D33),
                                   fontSize: 11,

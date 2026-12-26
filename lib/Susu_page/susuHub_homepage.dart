@@ -475,16 +475,24 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       showModalBottomSheet(
+                        context: context,
                         isScrollControlled: true,
-                          clipBehavior: Clip.antiAlias,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(24),
-                            ),
+                        clipBehavior: Clip.antiAlias,
+                        backgroundColor: Colors.white,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(
+                            top: Radius.circular(24),
                           ),
-                          context: context, builder: (context)=>Sharelink());
+                        ),
+                        builder: (context) {
+                          return FractionallySizedBox(
+                            heightFactor: 0.7,
+                            child: Sharelink(),
+                          );
+                        },
+                      );
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 7.5),

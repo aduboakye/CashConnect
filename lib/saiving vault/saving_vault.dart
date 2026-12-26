@@ -1,3 +1,5 @@
+import 'package:cashconnect_fanancial_suite/saiving%20vault/deposit_fund.dart';
+import 'package:cashconnect_fanancial_suite/saiving%20vault/updateGoal.dart';
 import 'package:flutter/material.dart';
 
 class SavingVault extends StatefulWidget {
@@ -165,67 +167,79 @@ class _SavingVaultState extends State<SavingVault> {
                           SizedBox(height: 20),
                           Row(
                             children: [
-                              Container(
-                                width: 127.2,
-                                height: 81.6,
-                                padding: EdgeInsets.only(
-                                  left: 16,
-                                  right: 16,
-                                  top: 12,
-                                  bottom: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.rectangle,
-                                  color: Colors.amberAccent,
-                                ),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(Icons.add, size: 35),
-                                      Text(
-                                        'Add Funds',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                             GestureDetector(
+                               onTap: (){
+                                 Navigator.push(context, MaterialPageRoute(builder: (context)=> const DepositFund()));
+                               },
+                               child:  Container(
+                                 width: 127.2,
+                                 height: 81.6,
+                                 padding: EdgeInsets.only(
+                                   left: 16,
+                                   right: 16,
+                                   top: 12,
+                                   bottom: 12,
+                                 ),
+                                 decoration: BoxDecoration(
+                                   shape: BoxShape.rectangle,
+                                   color: Colors.amberAccent,
+                                 ),
+                                 child: FittedBox(
+                                   fit: BoxFit.scaleDown,
+                                   child: Row(
+                                     mainAxisSize: MainAxisSize.min,
+                                     children: [
+                                       Icon(Icons.add, size: 35),
+                                       Text(
+                                         'Add Funds',
+                                         style: TextStyle(
+                                           fontSize: 20,
+                                           fontWeight: FontWeight.bold,
+                                         ),
+                                       ),
+                                     ],
+                                   ),
+                                 ),
+                               ),
+                             ),
                               SizedBox(width: 16),
-                              Container(
-                                width: 127.2,
-                                height: 81.6,
-                                padding: EdgeInsets.only(
-                                  left: 16,
-                                  right: 16,
-                                  top: 12,
-                                  bottom: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.rectangle,
-                                  color: Colors.white,
-                                ),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(Icons.edit),
-                                      Text(
-                                        'Edit Goal',
-                                        style: TextStyle(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
+                             GestureDetector(
+                               onTap: (){
+                                 setState(() {
+                                   Navigator.push(context, MaterialPageRoute(builder: (context)=>const Updategoal()));
+                                 });
+                               },
+                               child:  Container(
+                                 width: 127.2,
+                                 height: 81.6,
+                                 padding: EdgeInsets.only(
+                                   left: 16,
+                                   right: 16,
+                                   top: 12,
+                                   bottom: 12,
+                                 ),
+                                 decoration: BoxDecoration(
+                                   shape: BoxShape.rectangle,
+                                   color: Colors.white,
+                                 ),
+                                 child: FittedBox(
+                                   fit: BoxFit.scaleDown,
+                                   child: Row(
+                                     mainAxisSize: MainAxisSize.min,
+                                     children: [
+                                       Icon(Icons.edit),
+                                       Text(
+                                         'Edit Goal',
+                                         style: TextStyle(
+                                           fontSize: 20,
+                                           fontWeight: FontWeight.bold,
+                                         ),
+                                       ),
+                                     ],
+                                   ),
+                                 ),
+                               ),
+                             )
                             ],
                           ),
 

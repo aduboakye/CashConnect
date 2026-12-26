@@ -47,7 +47,7 @@ class _SharelinkState extends State<Sharelink> {
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 100, horizontal: 20),
+          padding: const EdgeInsets.symmetric( horizontal: 20),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

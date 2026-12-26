@@ -132,7 +132,9 @@ class _TagetpayoutState extends State<Tagetpayout> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.close, color: Color(0xFF1A1C1C)),
         ),
         centerTitle: false,
