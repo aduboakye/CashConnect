@@ -31,6 +31,7 @@ import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/bankdeta
 import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/bankpage.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/confirmGoal.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/deposit_fund.dart';
+import 'package:cashconnect_fanancial_suite/saiving%20vault/processingDeposit.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/updateGoal.dart';
 import 'package:cashconnect_fanancial_suite/splashscreen%20page/splash_screen.dart';
@@ -76,7 +77,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  Confirmgoal(),
+      home: const  Processingdeposit(),
     );
   }
 }
