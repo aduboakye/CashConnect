@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/saiving%20vault/processingDeposit.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -385,7 +386,7 @@ class _DepositFundState extends State<DepositFund> {
                                   SizedBox(height: 24,),
                                   ElevatedButton.icon(
                                     onPressed: () {
-
+                                      Navigator.push(context, MaterialPageRoute(builder: (context)=> const Processingdeposit()));
                                     },
                                     style: ElevatedButton.styleFrom(
                                         shape: RoundedRectangleBorder(

@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -15,7 +16,16 @@ class _ConfirmgoalState extends State<Confirmgoal> {
       bottomNavigationBar: SafeArea(child:
       Padding(padding: EdgeInsetsGeometry.symmetric(horizontal: 20,vertical: 20),
         child:  ElevatedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SavingVault(),
+              ),
+                  (route) => route.isFirst,
+            );
+
+          },
           style: ElevatedButton.styleFrom(
             backgroundColor: Color(0xFFFAE500),
             fixedSize: Size(350, 56),

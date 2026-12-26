@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/saiving%20vault/confirmGoal.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -205,6 +206,28 @@ class _UpdategoalState extends State<Updategoal> {
               ),
               SizedBox(height: 24,),
               keypad(),
+              SizedBox(height: 24,),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Confirmgoal()));
+                },
+                style: ElevatedButton.styleFrom(
+                  fixedSize: const Size(348, 60),
+                  backgroundColor: const Color(0xFFFAE500),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+
+                child: Text(
+                  'Confirm New Goal',
+                  style: GoogleFonts.hankenGrotesk(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFF1F1C00),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
