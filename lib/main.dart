@@ -1,4 +1,5 @@
 import 'package:cashconnect_fanancial_suite/Bank/bankPaymentMethod.dart';
+import 'package:cashconnect_fanancial_suite/Bank/linkPaymentAccount.dart';
 import 'package:cashconnect_fanancial_suite/Bank/transferFund.dart';
 import 'package:cashconnect_fanancial_suite/Bussines%20ads%20hub/bussinesAds_page.dart';
 import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytics_page.dart';
@@ -79,7 +80,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  Bankpaymentmethod(),
+      home: const  Linkpaymentaccount(),
     );
   }
 }
