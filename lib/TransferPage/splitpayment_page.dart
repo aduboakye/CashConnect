@@ -918,7 +918,7 @@ class _SplitpaymentPageState extends State<SplitpaymentPage> {
                       Icon(Icons.send, size: 16, color: Color(0xFF1F1C00)),
                       SizedBox(width: 8),
                       Text(
-                        "Request \$75.81 from Sarah",
+                        "Send \$75.81 to Sarah",
                         style: GoogleFonts.hankenGrotesk(
                           fontSize: 16,
                           color: Color(0xFF1F1C00),

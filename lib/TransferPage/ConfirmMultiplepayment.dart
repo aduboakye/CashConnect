@@ -762,11 +762,11 @@ class _ConfirmcustompaymentState extends State<Confirmmultiplepayment> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadiusGeometry.circular(12)
-                  ),
-                  fixedSize: Size(348, 76),
-                  backgroundColor: Color(0xFFFAE500)
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.circular(12)
+                    ),
+                    fixedSize: Size(348, 76),
+                    backgroundColor: Color(0xFFFAE500)
                 ),
                 icon: Icon(Icons.arrow_forward,color: Color(0xFF1F1C00),),
                 iconAlignment: IconAlignment.end,
