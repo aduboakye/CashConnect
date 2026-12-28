@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Bank/addNewCard.dart';
 import 'package:cashconnect_fanancial_suite/Bank/bankPaymentMethod.dart';
 import 'package:cashconnect_fanancial_suite/Bank/linkPaymentAccount.dart';
 import 'package:cashconnect_fanancial_suite/Bank/transferFund.dart';
@@ -82,7 +83,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  Addcard(),
+      home: const  Addnewcard(),
     );
   }
 }
