@@ -364,7 +364,7 @@ class _TaptopayState extends State<Taptopay> {
               ),
               SizedBox(height: 8),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   Container(
                     padding: EdgeInsetsGeometry.symmetric(
@@ -377,7 +377,11 @@ class _TaptopayState extends State<Taptopay> {
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.credit_card, color: Color(0xFF00D66B)),
+                        Icon(
+                          Icons.credit_card,
+                          color: Color(0xFF00D66B),
+                          size: 16,
+                        ),
                         SizedBox(width: 3),
                         Text(
                           'CashPay Elite •••• 4288',
@@ -575,22 +579,33 @@ class _TaptopayState extends State<Taptopay> {
               ),
               SizedBox(height: 29.3),
 
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.lock_outline, color: Color(0xFF006D33), size: 17),
-                  Expanded(
-                    child: Text(
-                      textAlign: TextAlign.center,
-                      '256-Bit Tokenized NFC · Card details never shared with merchant',
-                      style: GoogleFonts.hankenGrotesk(
-                        color: Color(0xFF3C4A3D),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
+              Center(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.lock_outline,
+                      color: Color(0xFF006D33),
+                      size: 17,
+                    ),
+
+                    const SizedBox(width: 3),
+
+                    Flexible(
+                      child: Text(
+                        '256-Bit Tokenized NFC · Card details never shared with merchant',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.hankenGrotesk(
+                          color: const Color(0xFF3C4A3D),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
