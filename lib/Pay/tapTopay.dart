@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:dotted_border/dotted_border.dart';
 
 class Taptopay extends StatefulWidget {
   const Taptopay({super.key});
@@ -9,6 +10,8 @@ class Taptopay extends StatefulWidget {
 }
 
 class _TaptopayState extends State<Taptopay> {
+  bool Enable = true;
+  bool isEnable = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -302,9 +305,11 @@ class _TaptopayState extends State<Taptopay> {
                                       child: Container(
                                         width: 28,
                                         height: 28,
-                                        decoration:  BoxDecoration(
+                                        decoration: BoxDecoration(
                                           color: Color(0xFF00D66B),
-                                            borderRadius: BorderRadius.circular(12)
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -315,11 +320,13 @@ class _TaptopayState extends State<Taptopay> {
                                         width: 28,
                                         height: 28,
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFFAE500)
-                                              .withValues(alpha: 0.8),
-                                          borderRadius: BorderRadius.circular(12)
-
-                                       ),
+                                          color: const Color(
+                                            0xFFFAE500,
+                                          ).withValues(alpha: 0.8),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -332,6 +339,258 @@ class _TaptopayState extends State<Taptopay> {
                     ),
                   ],
                 ),
+              ),
+              SizedBox(height: 29.3),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Payment Method',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF3C4A3D),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    'Tap to switch',
+                    style: GoogleFonts.hankenGrotesk(
+                      color: Color(0xFF006D33),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Container(
+                    padding: EdgeInsetsGeometry.symmetric(
+                      horizontal: 10,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Color(0xFF2F3131),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.credit_card, color: Color(0xFF00D66B)),
+                        SizedBox(width: 3),
+                        Text(
+                          'CashPay Elite •••• 4288',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: Color(0xFFF0F1F1),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    padding: EdgeInsetsGeometry.symmetric(
+                      horizontal: 10,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Color(0xFFFFFFFF),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Color(0xFFBBCBB9)),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.account_balance,
+                          color: Color(0xFF3C4A3D),
+                          size: 16,
+                        ),
+                        SizedBox(width: 3),
+                        Text(
+                          'Chase Debit •••• 4921',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: Color(0xFF1A1C1C),
+                            fontWeight: FontWeight.w700,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 29.3),
+              Container(
+                width: 350,
+                decoration: BoxDecoration(
+                  color: Color(0xFFFFFFFF),
+                  border: Border.all(color: Color(0xFFBBCBB9)),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: Color(0xFF00D66B).withValues(alpha: 0.20),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Icon(
+                          Icons.loyalty_outlined,
+                          color: Color(0xFF005627),
+                        ),
+                      ),
+                      title: Text(
+                        'Auto-Apply Rewards',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF1A1C1C),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Earn 3% instant cashback at checkout',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF3C4A3D),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      trailing: Switch(
+                        value: Enable,
+                        activeThumbColor: Colors.white,
+                        activeTrackColor: const Color(0xFF006D33),
+                        inactiveThumbColor: Colors.white,
+                        inactiveTrackColor: const Color(0xFFE8E8E8),
+                        onChanged: (value) {
+                          setState(() {
+                            Enable = value;
+                          });
+                        },
+                      ),
+                    ),
+                    Divider(
+                      color: Color(0xFF3C4A3D).withValues(alpha: 0.2),
+                      thickness: 1,
+                    ),
+                    ListTile(
+                      leading: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: Color(0xFFF3F3F4),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Icon(
+                          Icons.point_of_sale,
+                          color: Color(0xFF3C4A3D),
+                        ),
+                      ),
+                      title: Text(
+                        'Default Register Card',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF1A1C1C),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Ready for express in-store tap',
+                        style: GoogleFonts.hankenGrotesk(
+                          color: Color(0xFF3C4A3D),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.check_circle,
+                            color: Color(0xFF006D33),
+                            size: 18,
+                          ),
+
+                          const SizedBox(width: 4),
+
+                          Text(
+                            'Active',
+                            style: GoogleFonts.hankenGrotesk(
+                              color: const Color(0xFF006D33),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 29.3),
+              GestureDetector(
+                onTap: () {
+                  // Navigate to Add Card page
+                },
+                child: DottedBorder(
+                  options: RoundedRectDottedBorderOptions(
+                    color: const Color(0xFF006D33),
+                    strokeWidth: 1.5,
+                    dashPattern: const [5, 4],
+                    radius: const Radius.circular(12),
+                    padding: EdgeInsets.zero,
+                  ),
+                  child: Container(
+                    width: double.infinity,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF006D33).withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.add_card_outlined,
+                          color: Color(0xFF006D33),
+                          size: 24,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Add Card',
+                          style: GoogleFonts.hankenGrotesk(
+                            color: const Color(0xFF006D33),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 29.3),
+
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.lock_outline, color: Color(0xFF006D33), size: 17),
+                  Expanded(
+                    child: Text(
+                      textAlign: TextAlign.center,
+                      '256-Bit Tokenized NFC · Card details never shared with merchant',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: Color(0xFF3C4A3D),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
