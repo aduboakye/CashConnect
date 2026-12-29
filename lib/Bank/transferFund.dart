@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Bank/bankPaymentMethod.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -44,7 +45,7 @@ class _TransferfundState extends State<Transferfund> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
             ),
-            backgroundColor: Color(0xFFFFFFFF)
+            backgroundColor: Color(0xFFFFFFFF),
           ),
           child: Text(
             key,
@@ -87,6 +88,7 @@ class _TransferfundState extends State<Transferfund> {
       }),
     );
   }
+
   Widget Transferoption({
     required String titleDescription,
     required String amount,
@@ -177,7 +179,23 @@ class _TransferfundState extends State<Transferfund> {
                   ),
                   child: Center(
                     child: IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        showModalBottomSheet(
+                          clipBehavior: Clip.antiAlias,
+                          backgroundColor: Color(0xFFFFFFFF),
+                          isScrollControlled: true,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(12)
+                            )
+                          ),
+                          context: context,
+                          builder: (context) => const FractionallySizedBox(
+                            heightFactor: 0.8,
+                           child :Bankpaymentmethod(),
+                          ),
+                        );
+                      },
                       icon: Center(
                         child: Icon(
                           Icons.keyboard_arrow_down,
@@ -201,7 +219,9 @@ class _TransferfundState extends State<Transferfund> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.arrow_back),
           color: Color(0xFF1A1C1C),
         ),
@@ -236,7 +256,7 @@ class _TransferfundState extends State<Transferfund> {
             ),
           ],
         ),
-        actionsPadding: EdgeInsets.symmetric(horizontal: 20,vertical: 10),
+        actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         actions: [
           Container(
             width: 32,
@@ -400,21 +420,20 @@ class _TransferfundState extends State<Transferfund> {
                   ),
                 ),
               ),
-              SizedBox(height: 6,),
+              SizedBox(height: 6),
               Center(child: subamount()),
-              SizedBox(height: 6,),
+              SizedBox(height: 6),
               keypad(),
               ElevatedButton.icon(
-                onPressed: () {
-                },
+                onPressed: () {},
                 style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadiusGeometry.circular(12)
-                    ),
-                    fixedSize: Size(348, 76),
-                    backgroundColor: Color(0xFFFAE500)
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(12),
+                  ),
+                  fixedSize: Size(348, 76),
+                  backgroundColor: Color(0xFFFAE500),
                 ),
-                icon: Icon(Icons.arrow_forward,color: Color(0xFF1F1C00),),
+                icon: Icon(Icons.arrow_forward, color: Color(0xFF1F1C00)),
                 iconAlignment: IconAlignment.end,
                 label: Text(
                   'Confirm Transfer',
@@ -425,7 +444,7 @@ class _TransferfundState extends State<Transferfund> {
                   ),
                 ),
               ),
-              SizedBox(height: 8,),
+              SizedBox(height: 8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [

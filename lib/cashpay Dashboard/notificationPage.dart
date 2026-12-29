@@ -93,7 +93,9 @@ class _NotificationpageState extends State<Notificationpage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.arrow_back)),
+        leading: IconButton(onPressed: () {
+          Navigator.pop(context);
+        }, icon: Icon(Icons.arrow_back)),
         title: Text(
           'Notifications',
           style: GoogleFonts.hankenGrotesk(

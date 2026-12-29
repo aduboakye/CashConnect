@@ -14,7 +14,9 @@ class _LinkpaymentaccountState extends State<Linkpaymentaccount> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.close)),
+        leading: IconButton(onPressed: () {
+          Navigator.pop(context);
+        }, icon: Icon(Icons.close)),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -343,7 +345,7 @@ class _LinkpaymentaccountState extends State<Linkpaymentaccount> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Link Bank Account',
+                                'Enter Card Details',
                                 style: GoogleFonts.hankenGrotesk(
                                   fontSize: 20,
                                   fontWeight: FontWeight.w700,

@@ -1,6 +1,8 @@
+import 'package:cashconnect_fanancial_suite/Bank/transferFund.dart';
 import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytics_page.dart';
 import 'package:cashconnect_fanancial_suite/Pay/tapTopay.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuHub_homepage.dart';
+import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/notificationPage.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -166,7 +168,9 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                 ),
               ),
               SizedBox(width: 20),
-              IconButton(onPressed: () {}, icon: Icon(Icons.notifications)),
+              IconButton(onPressed: () {
+                Navigator.push(context, MaterialPageRoute(builder: (context)=> const Notificationpage()));
+              }, icon: Icon(Icons.notifications)),
               SizedBox(width: 2),
               CircleAvatar(
                 child: IconButton(onPressed: () {}, icon: Icon(Icons.person)),
@@ -307,7 +311,10 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                     color: Colors.green,
                                   ),
                                   child: IconButton(
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.push(context, MaterialPageRoute(builder: (context)=> const Transferfund()));
+
+                                    },
                                     icon: Icon(Icons.add),
                                   ),
                                 ),

@@ -1,3 +1,6 @@
+import 'package:cashconnect_fanancial_suite/Bank/addNewCard.dart';
+import 'package:cashconnect_fanancial_suite/Bank/linkPaymentAccount.dart';
+import 'package:cashconnect_fanancial_suite/Bank/transferFund.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -146,7 +149,9 @@ class _BankpaymentmethodState extends State<Bankpaymentmethod> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () {}, icon: Icon(Icons.close)),
+        leading: IconButton(onPressed: () {
+          Navigator.pop(context);
+        }, icon: Icon(Icons.close)),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -409,7 +414,9 @@ class _BankpaymentmethodState extends State<Bankpaymentmethod> {
                 child: Column(
                   children: [
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=> const Linkpaymentaccount()));
+                      },
                       style: IconButton.styleFrom(
                         fixedSize: Size(48, 52),
                         shape: RoundedRectangleBorder(
@@ -442,7 +449,16 @@ class _BankpaymentmethodState extends State<Bankpaymentmethod> {
               ),
               SizedBox(height: 24),
               ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const Transferfund(),
+                    ),
+                        (route) => route.isFirst,
+                  );
+
+                },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadiusGeometry.circular(12),
@@ -463,7 +479,10 @@ class _BankpaymentmethodState extends State<Bankpaymentmethod> {
               ),
               SizedBox(height: 12),
               ElevatedButton.icon(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Addnewcard()));
+
+                },
                 style: ElevatedButton.styleFrom(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadiusGeometry.circular(12),
