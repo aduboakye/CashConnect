@@ -168,9 +168,26 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                 ),
               ),
               SizedBox(width: 20),
-              IconButton(onPressed: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context)=> const Notificationpage()));
-              }, icon: Icon(Icons.notifications)),
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const Notificationpage(),
+                    ),
+                  );
+                },
+                icon: Badge(
+                  backgroundColor: const Color(0xFF00D66B),
+                  smallSize: 9,
+                  alignment: Alignment.topRight,
+                  child: const Icon(
+                    Icons.notifications_outlined,
+                    size: 28,
+                    color: Color(0xFF1A1C1C),
+                  ),
+                ),
+              ),
               SizedBox(width: 2),
               CircleAvatar(
                 child: IconButton(onPressed: () {}, icon: Icon(Icons.person)),
