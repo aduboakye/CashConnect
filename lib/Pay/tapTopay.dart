@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Pay/addCard.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:dotted_border/dotted_border.dart';
@@ -540,7 +541,7 @@ class _TaptopayState extends State<Taptopay> {
               SizedBox(height: 29.3),
               GestureDetector(
                 onTap: () {
-                  // Navigate to Add Card page
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> Addcard()));
                 },
                 child: DottedBorder(
                   options: RoundedRectDottedBorderOptions(

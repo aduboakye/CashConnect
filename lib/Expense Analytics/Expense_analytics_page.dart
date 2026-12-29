@@ -1,3 +1,6 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
+import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
+import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -119,6 +122,29 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
           setState(() {
             selected = index;
           });
+          if (index == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const CashpayDashboard(),
+              ),
+            );
+          } else if (index == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const Cashpaytransferdashboard(),
+              ),
+            );
+          } else if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SavingVault(),
+              ),
+            );
+          }
+
         },
         unselectedItemColor: Colors.black54,
 
@@ -138,13 +164,10 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
             label: 'savings',
             activeIcon: navicon(icon: Icons.savings, index: 1),
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.payments_rounded),
-            label: 'Expenses',
-            activeIcon: navicon(icon: Icons.payments_rounded, index: 1),
-          ),
+
         ],
       ),
+
       body: Padding(
         padding: EdgeInsets.only(bottom: 1),
         child: SingleChildScrollView(

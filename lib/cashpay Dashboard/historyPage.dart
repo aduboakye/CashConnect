@@ -1,3 +1,7 @@
+import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytics_page.dart';
+import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
+import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
+import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -9,13 +13,30 @@ class Historypage extends StatefulWidget {
 }
 
 class _HistorypageState extends State<Historypage> {
+  final List<Color> colors = [
+    Color(0xFF006D33),
+    Color(0xFFCDBC00),
+    Color(0xFFE2E2E2),
+  ];
+  Widget navicon({required IconData icon, required int index}) {
+    return Container(
+      width: 56,
+      height: 38.4,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: colors[index],
+      ),
+      child: Icon(icon, color: Colors.black),
+    );
+  }
+
   int selected = 0;
   Widget transactionHistory({
     required String title,
     required String subtitle,
     required String amount,
     required IconData icon,
-    Color ? color,
+    Color? color,
   }) {
     return Column(
       children: [
@@ -166,6 +187,71 @@ class _HistorypageState extends State<Historypage> {
           ),
         ],
       ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: selected,
+
+        type: BottomNavigationBarType.fixed,
+
+        onTap: (index) {
+          setState(() {
+            selected = index;
+          });
+          if (index == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const CashpayDashboard(),
+              ),
+            );
+          } else if (index == 1) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const Cashpaytransferdashboard(),
+              ),
+            );
+          } else if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SavingVault(),
+              ),
+            );
+          }
+          else if (index == 3) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExpenseAnalyticsPage(),
+              ),
+            );
+          }
+        },
+        unselectedItemColor: Colors.black54,
+
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard),
+            label: 'Home',
+            activeIcon: navicon(icon: Icons.dashboard, index: 0),
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.swap_horiz),
+            label: 'Transfer',
+            activeIcon: navicon(icon: Icons.swap_horiz, index: 2),
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.savings),
+            label: 'savings',
+            activeIcon: navicon(icon: Icons.savings, index: 1),
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.payments_rounded),
+            label: 'Expenses',
+            activeIcon: navicon(icon: Icons.payments_rounded, index: 1),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -264,16 +350,14 @@ class _HistorypageState extends State<Historypage> {
                     title: 'TechCorp Inc.',
                     subtitle: 'Oct 28, 09:00 AM • Salary',
                     amount: r'+$1,299.00',
-                    color: Color(0xFF006D33)
+                    color: Color(0xFF006D33),
                   ),
                 ],
               ),
             ),
             Container(
               width: double.infinity,
-              decoration: BoxDecoration(
-                color: Color(0xFFF9F9F9)
-              ),
+              decoration: BoxDecoration(color: Color(0xFFF9F9F9)),
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
               child: Text(
                 'SEPTEMBER 2027',
@@ -310,11 +394,11 @@ class _HistorypageState extends State<Historypage> {
                   ),
                   SizedBox(height: 12),
                   transactionHistory(
-                      icon: Icons.apple,
-                      title: 'TechCorp Inc.',
-                      subtitle: 'Oct 28, 09:00 AM • Salary',
-                      amount: r'+$1,299.00',
-                      color: Color(0xFF006D33)
+                    icon: Icons.apple,
+                    title: 'TechCorp Inc.',
+                    subtitle: 'Oct 28, 09:00 AM • Salary',
+                    amount: r'+$1,299.00',
+                    color: Color(0xFF006D33),
                   ),
                 ],
               ),
