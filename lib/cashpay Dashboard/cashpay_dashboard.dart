@@ -362,14 +362,14 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                   height: 46.4,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    color: Colors.green,
+                                    color: Color(0xFFE2E2E2),
                                   ),
                                   child: IconButton(
                                     onPressed: () {
                                       Navigator.push(context, MaterialPageRoute(builder: (context)=> const Transferfund()));
 
                                     },
-                                    icon: Icon(Icons.add),
+                                    icon: Icon(Icons.add,color: Color(0xFF006D33)),
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -407,7 +407,7 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                         ),
                                       );
                                     },
-                                    icon: Icon(Icons.swap_horiz),
+                                    icon: Icon(Icons.swap_horiz,color: Color(0xFF006D33)),
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -435,13 +435,13 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                   height: 46.4,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    color: const Color(0xFFCDBC00),
+                                    color: Color(0xFFE2E2E2),
                                   ),
                                   child: IconButton(
                                     onPressed: () {
                                       Navigator.push(context, MaterialPageRoute(builder: (context)=> SavingVault()));
                                     },
-                                    icon: Icon(Icons.savings),
+                                    icon: Icon(Icons.savings,color: Color(0xFF006D33)),
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -474,13 +474,13 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                   height: 46.4,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    color: Color(0xFFFB8C00),
+                                    color: Color(0xFFE2E2E2),
                                   ),
                                   child: IconButton(
                                     onPressed: () {
                                       Navigator.push(context, MaterialPageRoute(builder: (context)=>const Taptopay()));
                                     },
-                                    icon: Icon(Icons.contactless_outlined),
+                                    icon: Icon(Icons.contactless_outlined,color: Color(0xFF006D33)),
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -507,13 +507,13 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                   height: 46.4,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    color: const Color(0xFF7F9EF3),
+                                    color: Color(0xFFE2E2E2),
                                   ),
                                   child: IconButton(
                                     onPressed: () {
                                       Navigator.push(context, MaterialPageRoute(builder: (context)=> SusuhubHomepage()));
                                     },
-                                    icon: Icon(Icons.diversity_3),
+                                    icon: Icon(Icons.diversity_3,color: Color(0xFF006D33)),
                                   ),
                                 ),
                                 SizedBox(height: 4),
@@ -541,13 +541,13 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                                   height: 46.4,
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
-                                    color: const Color(0xFFF8BBD0),
+                                    color: Color(0xFFE2E2E2),
                                   ),
                                   child: IconButton(
                                     onPressed: () {
                                       Navigator.push(context, MaterialPageRoute(builder: (context)=> ExpenseAnalyticsPage()));
                                     },
-                                    icon: Icon(Icons.payments_rounded),
+                                    icon: Icon(Icons.payments_rounded,color: Color(0xFF006D33),),
                                   ),
                                 ),
                                 SizedBox(height: 4),
