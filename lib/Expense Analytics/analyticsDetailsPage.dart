@@ -130,13 +130,20 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
         leadingWidth: double.infinity,
         leading: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            'CashPay',
-            style: GoogleFonts.hankenGrotesk(
-              color: Color(0xFF006D33),
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+          child: Row(
+            children: [
+              IconButton(onPressed: (){
+                Navigator.pop(context);
+              }, icon: Icon(Icons.arrow_back),color: Color(0xFF006D33),),
+              Text(
+                'CashPay',
+                style: GoogleFonts.hankenGrotesk(
+                  color: Color(0xFF006D33),
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
         ),
         actionsPadding: EdgeInsets.symmetric(horizontal: 20),

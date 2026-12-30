@@ -1,9 +1,11 @@
+import 'package:cashconnect_fanancial_suite/Expense%20Analytics/analyticsDetailsPage.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/services.dart';
 
 class ExpenseAnalyticsPage extends StatefulWidget {
   const ExpenseAnalyticsPage({super.key});
@@ -346,44 +348,56 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                         height: 300,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
-                          children: [ 
-                            SizedBox(
-                              width: 220,
-                              height: 220,
-                              child: PieChart(
-                                PieChartData(
-                                  centerSpaceRadius: 70,
-                                  sectionsSpace: 2,
-                                  sections: [
-                                    PieChartSectionData(
-                                      value: 45,
-                                      color: Color(0xFF00C853),
-                                      radius: 35,
-                                      showTitle: false,
+                          children: [
+                            Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Analyticsdetailspage()));
+                                },
+                                customBorder: const CircleBorder(),
+                                splashColor: const Color(0xFF006D33).withValues(alpha: 0.2),
+                                highlightColor: const Color(0xFF006D33).withValues(alpha: 0.1),
+                                child: IgnorePointer(
+                                  child: SizedBox(
+                                    width: 220,
+                                    height: 220,
+                                    child: PieChart(
+                                      PieChartData(
+                                        centerSpaceRadius: 70,
+                                        sectionsSpace: 2,
+                                        sections: [
+                                          PieChartSectionData(
+                                            value: 45,
+                                            color: const Color(0xFF00C853),
+                                            radius: 35,
+                                            showTitle: false,
+                                          ),
+                                          PieChartSectionData(
+                                            value: 30,
+                                            color: const Color(0xFF66BB6A),
+                                            radius: 35,
+                                            showTitle: false,
+                                          ),
+                                          PieChartSectionData(
+                                            value: 15,
+                                            color: const Color(0xFFFFD600),
+                                            radius: 35,
+                                            showTitle: false,
+                                          ),
+                                          PieChartSectionData(
+                                            value: 10,
+                                            color: const Color(0xFFE0E0E0),
+                                            radius: 35,
+                                            showTitle: false,
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    PieChartSectionData(
-                                      value: 30,
-                                      color: Color(0xFF66BB6A),
-                                      radius: 35,
-                                      showTitle: false,
-                                    ),
-                                    PieChartSectionData(
-                                      value: 15,
-                                      color: Color(0xFFFFD600),
-                                      radius: 35,
-                                      showTitle: false,
-                                    ),
-                                    PieChartSectionData(
-                                      value: 10,
-                                      color: Color(0xFFE0E0E0),
-                                      radius: 35,
-                                      showTitle: false,
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-
                             const SizedBox(height: 16),
 
                             Row(
