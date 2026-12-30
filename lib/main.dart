@@ -4,6 +4,7 @@ import 'package:cashconnect_fanancial_suite/Bank/linkPaymentAccount.dart';
 import 'package:cashconnect_fanancial_suite/Bank/transferFund.dart';
 import 'package:cashconnect_fanancial_suite/Bussines%20ads%20hub/bussinesAds_page.dart';
 import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytics_page.dart';
+import 'package:cashconnect_fanancial_suite/Expense%20Analytics/analyticsDetailsPage.dart';
 import 'package:cashconnect_fanancial_suite/Messaging%20and%20support/messaging_page.dart';
 import 'package:cashconnect_fanancial_suite/Pay/addCard.dart';
 import 'package:cashconnect_fanancial_suite/Pay/tapTopay.dart';
@@ -86,7 +87,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const  Userprofilepage(),
+      home: const  Analyticsdetailspage(),
     );
   }
 }

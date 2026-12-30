@@ -4,6 +4,7 @@ import 'package:cashconnect_fanancial_suite/Pay/tapTopay.dart';
 import 'package:cashconnect_fanancial_suite/Susu_page/susuHub_homepage.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/historyPage.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/notificationPage.dart';
+import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/userProfilePage.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -190,13 +191,18 @@ class _CashpayDashboardState extends State<CashpayDashboard> {
                 ),
               ),
               SizedBox(width: 2),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(6),
-                child: Image.asset(
-                  'images/border.png',
-                  width: 30,
-                  height: 30,
-                  fit: BoxFit.contain,
+              GestureDetector(
+                onTap: (){
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Userprofilepage()));
+                },
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: Image.asset(
+                    'images/border.png',
+                    width: 30,
+                    height: 30,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ],

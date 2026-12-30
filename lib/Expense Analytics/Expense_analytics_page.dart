@@ -3,6 +3,7 @@ import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboar
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ExpenseAnalyticsPage extends StatefulWidget {
   const ExpenseAnalyticsPage({super.key});
@@ -12,6 +13,7 @@ class ExpenseAnalyticsPage extends StatefulWidget {
 }
 
 class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
+
   final List<Color> colors = [
     Color(0xFF006D33),
     Color(0xFFCDBC00),
@@ -227,9 +229,9 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Text(
+                                 Text(
                                   r'$4,250.00',
-                                  style: TextStyle(
+                                  style: GoogleFonts.hankenGrotesk(
                                     fontSize: 36,
                                     fontWeight: FontWeight.bold,
                                     color: Color(0xFFE2E2E2),
@@ -296,7 +298,7 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                                     children: [
                                       Text(
                                         r'$8,500.00',
-                                        style: TextStyle(
+                                        style: GoogleFonts.hankenGrotesk(
                                           fontSize: 20,
                                           color: Color(0xFF63FF94),
                                           fontWeight: FontWeight.bold,
