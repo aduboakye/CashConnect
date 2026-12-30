@@ -1,4 +1,5 @@
 import 'package:cashconnect_fanancial_suite/Expense%20Analytics/analyticsDetailsPage.dart';
+import 'package:cashconnect_fanancial_suite/Expense%20Analytics/transactionHistory.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
@@ -457,12 +458,18 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                               color: Color(0xFF1A1C1C),
                             ),
                           ),
-                          Text(
-                            'See All',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 12,
-                              color: Color(0xFF006D33),
+                          GestureDetector(
+                            onTap: (){
+                              Navigator.push(context, MaterialPageRoute(builder: (context)=> const Transactionhistory()));
+
+                            },
+                            child: Text(
+                              'See All',
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                                color: Color(0xFF006D33),
+                              ),
                             ),
                           ),
                         ],

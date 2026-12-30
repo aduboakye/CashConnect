@@ -1,4 +1,5 @@
 import 'package:cashconnect_fanancial_suite/Expense%20Analytics/Expense_analytics_page.dart';
+import 'package:cashconnect_fanancial_suite/Expense%20Analytics/transactionHistory.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
 import 'package:cashconnect_fanancial_suite/saiving%20vault/saving_vault.dart';
@@ -636,12 +637,17 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Text(
-                    'See All',
-                    style: GoogleFonts.hankenGrotesk(
-                      color: const Color(0xFF006D33),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
+                  GestureDetector(
+                    onTap: (){
+                      //TODDO Navigation
+                    },
+                    child: Text(
+                      'See All',
+                      style: GoogleFonts.hankenGrotesk(
+                        color: const Color(0xFF006D33),
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
