@@ -1,4 +1,6 @@
+import 'package:cashconnect_fanancial_suite/Bank/linkRoutingNumber.dart';
 import 'package:cashconnect_fanancial_suite/Pay/addCard.dart';
+import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -364,7 +366,9 @@ class _LinkbankState extends State<Linkbank> {
                             ),
                           ],
                         ),
-                        IconButton(onPressed: (){}, icon: Icon(Icons.keyboard_arrow_down,color: Color(0xFF3C4A3D),))
+                        IconButton(onPressed: (){
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=> Linkroutingnumber()));
+                        }, icon: Icon(Icons.keyboard_arrow_down,color: Color(0xFF3C4A3D),))
                       ],
                     ),
                   ],
@@ -439,6 +443,8 @@ class _LinkbankState extends State<Linkbank> {
               SizedBox(height: 24,),
               ElevatedButton.icon(
                 onPressed: () {
+                  //TODDO Navigate to the homepage DashBoard
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> CashpayDashboard()));
 
                 },
                 style: ElevatedButton.styleFrom(

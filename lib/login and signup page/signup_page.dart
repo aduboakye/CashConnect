@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Bank/linkBank.dart';
 import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
 import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/login_page.dart';
 import 'package:flutter/material.dart';
@@ -518,8 +519,8 @@ class _SignupPageState extends State<SignupPage> {
                         height: 60,
                         child: ElevatedButton.icon(
                           onPressed: () {
-                            //TODDO Navigate to Dashboard
-                            Navigator.push(context, MaterialPageRoute(builder: (context)=> const CashpayDashboard()));
+                            //TODDO Navigate to Link Bank or card Page
+                            Navigator.push(context, MaterialPageRoute(builder: (context)=> const Linkbank()));
 
 
                           },
