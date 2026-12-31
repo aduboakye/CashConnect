@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Pay/addCard.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -102,6 +103,9 @@ class _LinkbankState extends State<Linkbank> {
             setState(() {
               selectedInt = index;
             });
+            if(index ==1){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>const Addcard()));
+            }
           },
           style: TextButton.styleFrom(
             foregroundColor: isSelected ? Color(0xFF1A1C1C) : Color(0xFF3C4A3D),
@@ -111,7 +115,7 @@ class _LinkbankState extends State<Linkbank> {
             shape: RoundedRectangleBorder(),
             fixedSize: Size(169.55, 38),
           ),
-          icon: Icon(prefixIcon[index]),
+          icon: Icon(prefixIcon[index],color: isSelected ? Color(0xFF006D33) : Color(0xFF3C4A3D),),
           label: Text(
             LinkOptions[index],
             style: GoogleFonts.hankenGrotesk(
@@ -129,7 +133,9 @@ class _LinkbankState extends State<Linkbank> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.pop(context);
+          },
           icon: Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
         ),
         title: Text(

@@ -1,3 +1,5 @@
+import 'package:cashconnect_fanancial_suite/cashpay%20Dashboard/cashpay_dashboard.dart';
+import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/login_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -515,7 +517,12 @@ class _SignupPageState extends State<SignupPage> {
                         width: double.infinity,
                         height: 60,
                         child: ElevatedButton.icon(
-                          onPressed: () {},
+                          onPressed: () {
+                            //TODDO Navigate to Dashboard
+                            Navigator.push(context, MaterialPageRoute(builder: (context)=> const CashpayDashboard()));
+
+
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFFAE500),
                             shape: RoundedRectangleBorder(
@@ -557,7 +564,10 @@ class _SignupPageState extends State<SignupPage> {
                     WidgetSpan(
                       alignment: PlaceholderAlignment.middle,
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          //TODDO Navigate to Login
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=> const LoginPage()));
+                        },
                         style: TextButton.styleFrom(
                           padding: EdgeInsets.zero,
                           minimumSize: Size.zero,

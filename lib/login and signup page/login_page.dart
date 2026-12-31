@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/login%20and%20signup%20page/signup_page.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -186,6 +187,8 @@ class _LoginPageState extends State<LoginPage> {
               child: TextButton(
                 onPressed: () {
                   // Navigate to SignupPage.
+                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const SignupPage()));
+
                 },
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.zero,
