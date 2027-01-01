@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/TransferPage/cashpayTransferdashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -500,7 +501,9 @@ class _CompleteMultipletransferState extends State<CompleteMultipletransfer> {
                       ),
                       SizedBox(height: 12,),
                       ElevatedButton.icon(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.push(context, MaterialPageRoute(builder: (context)=> const Cashpaytransferdashboard()));
+                        },
                         style: ElevatedButton.styleFrom(
                           fixedSize: const Size(348, 60),
                           backgroundColor: const Color(0xFFFFFFFF),
