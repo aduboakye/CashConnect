@@ -1,3 +1,4 @@
+import 'package:cashconnect_fanancial_suite/Bank/linkBank.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/services.dart';
@@ -72,7 +73,41 @@ class _VerificationpageState extends State<Verificationpage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        leading: IconButton(onPressed: (){
+          Navigator.pop(context);
+        }, icon: Icon(Icons.arrow_back)),
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(20),
+        child: ElevatedButton.icon(
+          onPressed: () {
+            //TODDO Navigate to Link Bank or card Page
+            Navigator.push(context, MaterialPageRoute(builder: (context)=> const Linkbank()));
+
+
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFFAE500),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          icon: const Icon(
+            Icons.check_circle,
+            color: Color(0xFF1F1C00),
+          ),
+          iconAlignment: IconAlignment.end,
+          label: Text(
+            'Verify & Proceed',
+            style: GoogleFonts.hankenGrotesk(
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+              color: const Color(0xFF1F1C00),
+            ),
+          ),
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20),
         child: Column(
