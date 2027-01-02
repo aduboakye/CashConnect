@@ -474,41 +474,43 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   Icon(Icons.view_day_outlined, color: Color(0xFF006D33)),
                 ],
               ),
-              SizedBox(height: 12,),
+              SizedBox(height: 12),
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-                    Column(
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: Color(0xFF006D33),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '1',
-                              style: GoogleFonts.jetBrainsMono(
-                                color: Color(0xFFFFFFFF),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(0xFF006D33),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '1',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFFFFFFFF),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: VerticalDivider(
-                            width: 20,
-                            thickness: 1,
-                            color: Color(0xFF3C4A3D),
+                          Expanded(
+                            child: VerticalDivider(
+                              width: 20,
+                              thickness: 1,
+                              color: Color(0xFF3C4A3D),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     SizedBox(height: 8),
                     Container(
@@ -665,8 +667,14 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
               ),
               SizedBox(height: 24),
               GestureDetector(
-                onTap: (){
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=>const Assignpayoutorderuserdetails()));
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const Assignpayoutorderuserdetails(),
+                    ),
+                  );
                 },
                 child: IntrinsicHeight(
                   child: Row(
@@ -674,34 +682,36 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                     mainAxisAlignment: MainAxisAlignment.center,
 
                     children: [
-                      Column(
-                        children: [
-                          Container(
-                            width: 32,
-                            height: 32,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF006D33),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Center(
-                              child: Text(
-                                '2',
-                                style: GoogleFonts.jetBrainsMono(
-                                  color: Color(0xFFFFFFFF),
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w700,
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF006D33),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  '2',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFFFFFFFF),
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          Expanded(
-                            child: VerticalDivider(
-                              width: 20,
-                              thickness: 1,
-                              color: Color(0xFF3C4A3D),
+                            Expanded(
+                              child: VerticalDivider(
+                                width: 20,
+                                thickness: 1,
+                                color: Color(0xFF3C4A3D),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       SizedBox(height: 8),
                       Container(
@@ -751,11 +761,19 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                                   ),
                                 ),
                                 GestureDetector(
-                                  onTap: (){
-                                    Navigator.push(context, MaterialPageRoute(builder: (context)=>CustomsusuSchedule()));
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            CustomsusuSchedule(),
+                                      ),
+                                    );
                                   },
                                   child: Container(
-                                    padding: EdgeInsets.symmetric(horizontal: 8),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
                                     decoration: BoxDecoration(
                                       color: Color(0xFFEEEEEE),
                                       borderRadius: BorderRadius.circular(4),
@@ -857,34 +875,36 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-                    Column(
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFFAE500),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '3',
-                              style: GoogleFonts.jetBrainsMono(
-                                color: Color(0xFF1F1C00),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFAE500),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '3',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF1F1C00),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: VerticalDivider(
-                            width: 20,
-                            thickness: 1,
-                            color: Color(0xFF3C4A3D),
+                          Expanded(
+                            child: VerticalDivider(
+                              width: 20,
+                              thickness: 1,
+                              color: Color(0xFF3C4A3D),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     SizedBox(height: 8),
                     Container(
@@ -1027,34 +1047,36 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-                    Column(
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFE2E2E2),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '4',
-                              style: GoogleFonts.jetBrainsMono(
-                                color: Color(0xFF3C4A3D),
-                                fontSize: 12,
-                                fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE2E2E2),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Text(
+                                '4',
+                                style: GoogleFonts.jetBrainsMono(
+                                  color: Color(0xFF3C4A3D),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: VerticalDivider(
-                            width: 20,
-                            thickness: 1,
-                            color: Color(0xFF3C4A3D),
+                          Expanded(
+                            child: VerticalDivider(
+                              width: 20,
+                              thickness: 1,
+                              color: Color(0xFF3C4A3D),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     SizedBox(height: 8),
                     Container(
@@ -1183,31 +1205,33 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   mainAxisAlignment: MainAxisAlignment.center,
 
                   children: [
-                    Column(
-                      children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFE2E2E2),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Center(
-                            child: Icon(
-                              Icons.emoji_events_outlined,
-                              size: 16,
-                              color: Color(0xFF695F00),
+                    Flexible(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 32,
+                            height: 32,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE2E2E2),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Center(
+                              child: Icon(
+                                Icons.emoji_events_outlined,
+                                size: 16,
+                                color: Color(0xFF695F00),
+                              ),
                             ),
                           ),
-                        ),
-                        Expanded(
-                          child: VerticalDivider(
-                            width: 20,
-                            thickness: 1,
-                            color: Color(0xFF3C4A3D),
+                          Expanded(
+                            child: VerticalDivider(
+                              width: 20,
+                              thickness: 1,
+                              color: Color(0xFF3C4A3D),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                     SizedBox(height: 8),
                     Container(
@@ -1385,14 +1409,18 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   style: TextStyle(color: Colors.black, fontSize: 20),
                 ),
               ),
-              SizedBox(height: 12,),
+              SizedBox(height: 12),
               GestureDetector(
-                onTap: (){},
+                onTap: () {},
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.auto_awesome, color: Color(0xFF006D33),size: 16,),
-                    SizedBox(width: 3,),
+                    Icon(
+                      Icons.auto_awesome,
+                      color: Color(0xFF006D33),
+                      size: 16,
+                    ),
+                    SizedBox(width: 3),
                     Text(
                       'Auto-Assign Remaining 3 Slots',
                       style: GoogleFonts.hankenGrotesk(
@@ -1404,12 +1432,16 @@ class _AssignpayoutorderState extends State<Assignpayoutorder> {
                   ],
                 ),
               ),
-              SizedBox(height: 12,),
+              SizedBox(height: 12),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.lock_outline_rounded, color: Color(0xFF3C4A3D),size: 12,),
+                  Icon(
+                    Icons.lock_outline_rounded,
+                    color: Color(0xFF3C4A3D),
+                    size: 12,
+                  ),
                   Text(
                     '256-Bit Bank-Grade Escrow • FDIC Insured Partner Bank',
                     style: GoogleFonts.hankenGrotesk(

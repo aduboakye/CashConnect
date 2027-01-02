@@ -61,11 +61,7 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
             color: const Color(0xFFE8E8E8),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(
-            icon,
-            color: const Color(0xFF3C4A3D),
-            size: 24,
-          ),
+          child: Icon(icon, color: const Color(0xFF3C4A3D), size: 24),
         ),
 
         title: Row(
@@ -133,9 +129,13 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             children: [
-              IconButton(onPressed: (){
-                Navigator.pop(context);
-              }, icon: Icon(Icons.arrow_back),color: Color(0xFF006D33),),
+              IconButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: Icon(Icons.arrow_back),
+                color: Color(0xFF006D33),
+              ),
               Text(
                 'CashPay',
                 style: GoogleFonts.hankenGrotesk(
@@ -179,9 +179,7 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
           if (index == 0) {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const CashpayDashboard(),
-              ),
+              MaterialPageRoute(builder: (context) => const CashpayDashboard()),
             );
           } else if (index == 1) {
             Navigator.push(
@@ -193,12 +191,9 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
           } else if (index == 2) {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const SavingVault(),
-              ),
+              MaterialPageRoute(builder: (context) => const SavingVault()),
             );
-          }
-          else if (index == 3) {
+          } else if (index == 3) {
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -291,31 +286,33 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
                             ),
                           ],
                         ),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Color(0xFFE2E2E2).withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.arrow_downward,
-                                color: Color(0xFFFAE500),
-                                size: 16,
-                              ),
-                              Text(
-                                '-4.2%',
-                                style: GoogleFonts.jetBrainsMono(
-                                  color: Color(0xFFFFFFFF),
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w700,
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE2E2E2).withValues(alpha: 0.2),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.arrow_downward,
+                                  color: Color(0xFFFAE500),
+                                  size: 16,
                                 ),
-                              ),
-                            ],
+                                Text(
+                                  '-4.2%',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFFFFFFFF),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -638,7 +635,7 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       //TODDO Navigation
                     },
                     child: Text(
@@ -652,7 +649,7 @@ class _AnalyticsdetailspageState extends State<Analyticsdetailspage> {
                   ),
                 ],
               ),
-              SizedBox(height: 12,),
+              SizedBox(height: 12),
               AnalysisDetails(
                 icon: Icons.restaurant,
                 Titlename: 'Dining',

@@ -267,8 +267,12 @@ class ConfirmMultipletransfer extends StatelessWidget {
             children: [
               ElevatedButton(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=> CompleteMultipletransfer()));
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => CompleteMultipletransfer(),
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   fixedSize: const Size(350, 56),
@@ -344,7 +348,6 @@ class ConfirmMultipletransfer extends StatelessWidget {
                       child: IconButton(
                         onPressed: () {
                           Navigator.pop(context);
-
                         },
                         icon: Icon(Icons.arrow_back),
                         color: Color(0xFF1A1C1C),
@@ -676,11 +679,13 @@ class ConfirmMultipletransfer extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              Text(
-                                'Immediate',
-                                style: GoogleFonts.jetBrainsMono(
-                                  color: Color(0xFF006D33),
-                                  fontSize: 14,
+                              Expanded(
+                                child: Text(
+                                  'Immediate',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFF006D33),
+                                    fontSize: 14,
+                                  ),
                                 ),
                               ),
                             ],
@@ -952,9 +957,9 @@ class ConfirmMultipletransfer extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               'Covered by CashPay Vault Guarantee & FDIC-insured '
-                                  'partner bank. Because instant settlement initiates '
-                                  'immediately, this batch transfer cannot be stopped '
-                                  'once approved.',
+                              'partner bank. Because instant settlement initiates '
+                              'immediately, this batch transfer cannot be stopped '
+                              'once approved.',
                               style: GoogleFonts.hankenGrotesk(
                                 color: const Color(0xFF5E5E5E),
                                 fontSize: 14,
@@ -965,7 +970,7 @@ class ConfirmMultipletransfer extends StatelessWidget {
                       ),
                     ],
                   ),
-                )
+                ),
               ],
             ),
           ),

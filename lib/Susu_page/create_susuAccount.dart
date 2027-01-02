@@ -208,10 +208,13 @@ class _CreateSusuaccountState extends State<CreateSusuaccount> {
     return Scaffold(
       appBar: AppBar(
         //leadingWidth: 220,
-        leading: IconButton(onPressed: (){
-          Navigator.pop(context);
-        }, icon: Icon(Icons.arrow_back)),
-centerTitle: false,
+        leading: IconButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          icon: Icon(Icons.arrow_back),
+        ),
+        centerTitle: false,
         title: Padding(
           padding: const EdgeInsets.only(left: 16),
           child: Row(
@@ -625,7 +628,7 @@ centerTitle: false,
                                       index: 1,
                                     ),
                                   ),
-                                  SizedBox(width: 5),
+                                  SizedBox(width: 4),
                                   Expanded(
                                     child: groupcategory(
                                       icon: Icons.flight,
@@ -633,7 +636,7 @@ centerTitle: false,
                                       index: 2,
                                     ),
                                   ),
-                                  SizedBox(width: 5),
+                                  SizedBox(width: 4),
 
                                   Expanded(
                                     child: groupcategory(
@@ -1061,9 +1064,10 @@ centerTitle: false,
                                             clipBehavior: Clip.antiAlias,
                                             backgroundColor: Colors.white,
                                             shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.vertical(
-                                                top: Radius.circular(24),
-                                              ),
+                                              borderRadius:
+                                                  BorderRadius.vertical(
+                                                    top: Radius.circular(24),
+                                                  ),
                                             ),
                                             builder: (context) {
                                               return FractionallySizedBox(
@@ -1072,7 +1076,6 @@ centerTitle: false,
                                               );
                                             },
                                           );
-
                                         },
                                         child: Container(
                                           height: 60,
@@ -1103,7 +1106,8 @@ centerTitle: false,
                                                   padding: EdgeInsets.zero,
                                                   onPressed: () {},
                                                   icon: const Icon(
-                                                    Icons.calendar_month_outlined,
+                                                    Icons
+                                                        .calendar_month_outlined,
                                                     color: Color(0xFFF0F1F1),
                                                     size: 20,
                                                   ),
@@ -1131,10 +1135,15 @@ centerTitle: false,
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                           children: [
                             GestureDetector(
-                        onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=> const Managemembers()));
-                        },
-                    child: Text(
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const Managemembers(),
+                                  ),
+                                );
+                              },
+                              child: Text(
                                 'Pool\nMembers',
                                 style: GoogleFonts.hankenGrotesk(
                                   color: Color(0xFF1A1C1C),
@@ -1185,25 +1194,24 @@ centerTitle: false,
                             ),
                             TextButton.icon(
                               onPressed: () {
-
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    clipBehavior: Clip.antiAlias,
-                                    backgroundColor: Colors.white,
-                                    shape: const RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(24),
-                                      ),
+                                showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  clipBehavior: Clip.antiAlias,
+                                  backgroundColor: Colors.white,
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                      top: Radius.circular(24),
                                     ),
-                                    builder: (context) {
-                                      return FractionallySizedBox(
-                                        heightFactor: 0.7,
-                                        child: Sharelink(),
-                                      );
-                                    },
-                                  );
-                                },
+                                  ),
+                                  builder: (context) {
+                                    return FractionallySizedBox(
+                                      heightFactor: 0.7,
+                                      child: Sharelink(),
+                                    );
+                                  },
+                                );
+                              },
                               icon: Icon(Icons.link, color: Color(0xFF006D33)),
                               label: Text(
                                 'Quick Link',
@@ -1507,22 +1515,24 @@ centerTitle: false,
                                 ),
                               ),
                             ),
-                            ElevatedButton.icon(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Color(0xFFE8E8E8),
-                                shape: RoundedRectangleBorder(),
-                                fixedSize: Size(165, 24),
-                              ),
-                              icon: Icon(
-                                Icons.sms_outlined,
-                                color: Color(0xFF5E5E5E),
-                              ),
-                              label: Text(
-                                'SMS',
-                                style: GoogleFonts.hankenGrotesk(
-                                  color: const Color(0xFF1A1C1C),
-                                  fontSize: 16,
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () {},
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Color(0xFFE8E8E8),
+                                  shape: RoundedRectangleBorder(),
+                                  fixedSize: Size(165, 24),
+                                ),
+                                icon: Icon(
+                                  Icons.sms_outlined,
+                                  color: Color(0xFF5E5E5E),
+                                ),
+                                label: Text(
+                                  'SMS',
+                                  style: GoogleFonts.hankenGrotesk(
+                                    color: const Color(0xFF1A1C1C),
+                                    fontSize: 16,
+                                  ),
                                 ),
                               ),
                             ),
@@ -1719,7 +1729,12 @@ centerTitle: false,
                       padding: EdgeInsets.all(16),
                       child: ElevatedButton.icon(
                         onPressed: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=>Invitemembers()));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Invitemembers(),
+                            ),
+                          );
                         },
                         icon: Icon(Icons.arrow_forward, color: Colors.black),
                         iconAlignment: IconAlignment.end,

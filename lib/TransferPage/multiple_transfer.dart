@@ -9,7 +9,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:cashconnect_fanancial_suite/TransferPage/scheduleTransfer_page.dart';
 
-
 class MultipleTransfer extends StatefulWidget {
   const MultipleTransfer({super.key});
 
@@ -18,7 +17,7 @@ class MultipleTransfer extends StatefulWidget {
 }
 
 class _MultipleTransferState extends State<MultipleTransfer> {
-  List<String> amoutdecision = [ 'Equal Spilt','Custom amount'];
+  List<String> amoutdecision = ['Equal Spilt', 'Custom amount'];
   int selection = 0;
 
   Widget decison() {
@@ -31,12 +30,12 @@ class _MultipleTransferState extends State<MultipleTransfer> {
             setState(() {
               selection = index;
               Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => index == 0
-                        ? MultipleSplitpayment()
-                        : CustommultiplePayment(),
-                  ),
+                context,
+                MaterialPageRoute(
+                  builder: (context) => index == 0
+                      ? MultipleSplitpayment()
+                      : CustommultiplePayment(),
+                ),
               );
             });
           },
@@ -130,22 +129,24 @@ class _MultipleTransferState extends State<MultipleTransfer> {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 222.43,
-                    height: 38,
-                    padding: EdgeInsets.only(
-                      left: 28,
-                      right: 12,
-                      top: 8,
-                      bottom: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      color: Color(0xFFF3F3F4),
-                    ),
-                    child: Text(
-                      amount,
-                      style: GoogleFonts.jetBrainsMono(fontSize: 14),
+                  Expanded(
+                    child: Container(
+                      width: 222.43,
+                      height: 38,
+                      padding: EdgeInsets.only(
+                        left: 28,
+                        right: 12,
+                        top: 8,
+                        bottom: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(4),
+                        color: Color(0xFFF3F3F4),
+                      ),
+                      child: Text(
+                        amount,
+                        style: GoogleFonts.jetBrainsMono(fontSize: 14),
+                      ),
                     ),
                   ),
                   SizedBox(width: 5),

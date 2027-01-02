@@ -105,8 +105,11 @@ class _LinkbankState extends State<Linkbank> {
             setState(() {
               selectedInt = index;
             });
-            if(index ==1){
-              Navigator.push(context, MaterialPageRoute(builder: (context)=>const Addcard()));
+            if (index == 1) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const Addcard()),
+              );
             }
           },
           style: TextButton.styleFrom(
@@ -115,9 +118,12 @@ class _LinkbankState extends State<Linkbank> {
                 ? Color(0xFFFFFFFF)
                 : Colors.transparent,
             shape: RoundedRectangleBorder(),
-            fixedSize: Size(169.55, 38),
+            fixedSize: Size(165, 38),
           ),
-          icon: Icon(prefixIcon[index],color: isSelected ? Color(0xFF006D33) : Color(0xFF3C4A3D),),
+          icon: Icon(
+            prefixIcon[index],
+            color: isSelected ? Color(0xFF006D33) : Color(0xFF3C4A3D),
+          ),
           label: Text(
             LinkOptions[index],
             style: GoogleFonts.hankenGrotesk(
@@ -178,7 +184,10 @@ class _LinkbankState extends State<Linkbank> {
           child: Column(
             children: [
               Container(
-                padding: EdgeInsetsGeometry.symmetric(horizontal: 4, vertical: 4),
+                padding: EdgeInsetsGeometry.symmetric(
+                  horizontal: 4,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: Color(0xFFEEEEEE),
                   borderRadius: BorderRadius.circular(8),
@@ -191,7 +200,7 @@ class _LinkbankState extends State<Linkbank> {
                   horizontal: 24,
                   vertical: 24,
                 ),
-        
+
                 decoration: BoxDecoration(
                   color: Color(0xFFFFFFFF),
                   borderRadius: BorderRadius.circular(8),
@@ -259,7 +268,10 @@ class _LinkbankState extends State<Linkbank> {
                     Banks(),
                     SizedBox(height: 12),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
                       decoration: BoxDecoration(
                         color: Color(0xFF2F3131),
                         borderRadius: BorderRadius.circular(8),
@@ -297,7 +309,7 @@ class _LinkbankState extends State<Linkbank> {
                 child: Material(
                   color: Colors.transparent,
                   child: ListTile(
-                    onTap: (){},
+                    onTap: () {},
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -318,7 +330,10 @@ class _LinkbankState extends State<Linkbank> {
                         color: const Color(0xFF3D5447),
                       ),
                     ),
-                    trailing: const Icon(Icons.chevron_right, color: Color(0xFF006633)),
+                    trailing: const Icon(
+                      Icons.chevron_right,
+                      color: Color(0xFF006633),
+                    ),
                   ),
                 ),
               ),
@@ -344,7 +359,10 @@ class _LinkbankState extends State<Linkbank> {
                             color: Color(0xFFF3F3F4),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: Icon(Icons.edit_note, color: Color(0xFF3C4A3D)),
+                          child: Icon(
+                            Icons.edit_note,
+                            color: Color(0xFF3C4A3D),
+                          ),
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -366,15 +384,26 @@ class _LinkbankState extends State<Linkbank> {
                             ),
                           ],
                         ),
-                        IconButton(onPressed: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=> Linkroutingnumber()));
-                        }, icon: Icon(Icons.keyboard_arrow_down,color: Color(0xFF3C4A3D),))
+                        IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => Linkroutingnumber(),
+                              ),
+                            );
+                          },
+                          icon: Icon(
+                            Icons.keyboard_arrow_down,
+                            color: Color(0xFF3C4A3D),
+                          ),
+                        ),
                       ],
                     ),
                   ],
                 ),
               ),
-              SizedBox(height:24),
+              SizedBox(height: 24),
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                 decoration: BoxDecoration(
@@ -398,7 +427,7 @@ class _LinkbankState extends State<Linkbank> {
                           ),
                           child: Icon(Icons.star, color: Color(0xFF3C4A3D)),
                         ),
-                        SizedBox(width: 5,),
+                        SizedBox(width: 5),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,17 +464,20 @@ class _LinkbankState extends State<Linkbank> {
                               isEnabled = value;
                             });
                           },
-                        ),                      ],
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: 24,),
+              SizedBox(height: 24),
               ElevatedButton.icon(
                 onPressed: () {
                   //TODDO Navigate to the homepage DashBoard
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=> CashpayDashboard()));
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => CashpayDashboard()),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   fixedSize: Size(350, 56),
@@ -473,8 +505,8 @@ class _LinkbankState extends State<Linkbank> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.security, color: Color(0xFF006D33),size: 18,),
-                    SizedBox(width: 5,),
+                    Icon(Icons.security, color: Color(0xFF006D33), size: 18),
+                    SizedBox(width: 5),
                     Text(
                       textAlign: TextAlign.center,
                       '256-Bit Bank-Grade Encryption',

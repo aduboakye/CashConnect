@@ -71,16 +71,13 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                             bottom: 0,
                             right: 0,
                             child: Icon(
-                              isSelected
-                                  ? Icons.check_circle
-                                  : Icons.circle,
+                              isSelected ? Icons.check_circle : Icons.circle,
                               size: 20,
                               color: isSelected
                                   ? Color(0xFF00D66B)
                                   : Color(0xFFC6C6C6),
                             ),
                           ),
-
                         ],
                       ),
                     ),
@@ -160,19 +157,13 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                 backgroundColor: isSelected
                     ? Color(0xFF006D33)
                     : Color(0xFFE8E8E8),
-                foregroundColor: isSelected
-                    ? Colors.white
-                    : Color(0xFF1A1C1C),
+                foregroundColor: isSelected ? Colors.white : Color(0xFF1A1C1C),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-              icon: Icon(
-                isSelected ? Icons.check : Icons.add,
-              ),
-              label: Text(
-                isSelected ? 'Added' : 'Add',
-              ),
+              icon: Icon(isSelected ? Icons.check : Icons.add),
+              label: Text(isSelected ? 'Added' : 'Add'),
             ),
           ],
         ),
@@ -338,8 +329,10 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
             children: [
               ElevatedButton.icon(
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context)=> MultipleTransfer()));
-
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => MultipleTransfer()),
+                  );
                 },
                 icon: Icon(Icons.arrow_forward, color: Color(0xFF1F1C00)),
                 iconAlignment: IconAlignment.end,
@@ -397,8 +390,13 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                               children: [
                                 IconButton(
                                   onPressed: () {
-                                    Navigator.push(context, MaterialPageRoute(builder: (context)=> Cashpaytransferdashboard()));
-
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            Cashpaytransferdashboard(),
+                                      ),
+                                    );
                                   },
                                   icon: Icon(Icons.arrow_back),
                                 ),
@@ -545,49 +543,55 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                       ],
                     ),
                     SizedBox(width: 8),
-                    TextButton.icon(
-                      onPressed: () {},
-                      style: TextButton.styleFrom(
-                        backgroundColor: Color(0xFFEEEEEE),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: () {},
+                        style: TextButton.styleFrom(
+                          backgroundColor: Color(0xFFEEEEEE),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
-                      ),
 
-                      icon: Icon(
-                        Icons.mic_none_outlined,
-                        color: Color(0xFF006D33),
-                      ),
-                      label: Text(
-                        'Voice',
-                        style: GoogleFonts.hankenGrotesk(
-                          fontSize: 16,
-                          color: Color(0xFF1A1C1C),
-                          fontWeight: FontWeight.bold,
+                        icon: Icon(
+                          Icons.mic_none_outlined,
+                          color: Color(0xFF006D33),
+                        ),
+                        label: Expanded(
+                          child: Text(
+                            'Voice',
+                            style: GoogleFonts.hankenGrotesk(
+                              fontSize: 13,
+                              color: Color(0xFF1A1C1C),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ),
                     ),
                     SizedBox(width: 8),
 
-                    TextButton.icon(
-                      onPressed: () {},
-                      style: TextButton.styleFrom(
-                        backgroundColor: Color(0xFFEEEEEE),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
+                    Expanded(
+                      child: TextButton.icon(
+                        onPressed: () {},
+                        style: TextButton.styleFrom(
+                          backgroundColor: Color(0xFFEEEEEE),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
                         ),
-                      ),
 
-                      icon: Icon(
-                        Icons.qr_code_scanner,
-                        color: Color(0xFF006D33),
-                      ),
-                      label: Text(
-                        'Scan\nQR',
-                        style: GoogleFonts.hankenGrotesk(
-                          fontSize: 16,
-                          color: Color(0xFF1A1C1C),
-                          fontWeight: FontWeight.bold,
+                        icon: Icon(
+                          Icons.qr_code_scanner,
+                          color: Color(0xFF006D33),
+                        ),
+                        label: Text(
+                          'Scan\nQR',
+                          style: GoogleFonts.hankenGrotesk(
+                            fontSize: 15,
+                            color: Color(0xFF1A1C1C),
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ),
@@ -626,23 +630,26 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                         ),
                       ],
                     ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        suggestionmembers(
-                          titlename: 'Marcus Vance',
-                          subtitlename: '@marcus_v',
-                          descriptionname: '9x Split',
-                          image: 'images/border.png',
-                        ),
-                        SizedBox(width: 12),
-                        suggestionmembers(
-                          titlename: 'Marcus Vance',
-                          subtitlename: '@marcus_v',
-                          descriptionname: 'Shared Flat',
-                          image: 'images/border.png',
-                        ),
-                      ],
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          suggestionmembers(
+                            titlename: 'Marcus Vance',
+                            subtitlename: '@marcus_v',
+                            descriptionname: '9x Split',
+                            image: 'images/border.png',
+                          ),
+                          SizedBox(width: 12),
+                          suggestionmembers(
+                            titlename: 'Marcus Vance',
+                            subtitlename: '@marcus_v',
+                            descriptionname: 'Shared Flat',
+                            image: 'images/border.png',
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -682,14 +689,15 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                       icon: Icons.verified,
                       subtitle1: 'chloe.b@design.io',
                       isSelected: selectedMember == 0,
-                      // First member
 
+                      // First member
                       onTap: () {
                         setState(() {
                           selectedMember = selectedMember == 0 ? null : 0;
                           selectedcashpayMember = null;
-                          selectedRecipientName =
-                          selectedMember == 0 ? 'Sarah' : null;
+                          selectedRecipientName = selectedMember == 0
+                              ? 'Sarah'
+                              : null;
                         });
                       },
                     ),
@@ -700,16 +708,17 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                       image: 'images/cashpaym1.png',
                       icon: Icons.verified,
                       subtitle1: 'chloe.b@design.io',
-                        // Second member
-                        isSelected: selectedMember == 2,
-                        onTap: () {
-                          setState(() {
-                            selectedMember = selectedMember == 2 ? null : 2;
-                            selectedcashpayMember = null;
-                            selectedRecipientName =
-                            selectedMember == 2 ? 'Sarah' : null;
-                          });
-                        },
+                      // Second member
+                      isSelected: selectedMember == 2,
+                      onTap: () {
+                        setState(() {
+                          selectedMember = selectedMember == 2 ? null : 2;
+                          selectedcashpayMember = null;
+                          selectedRecipientName = selectedMember == 2
+                              ? 'Sarah'
+                              : null;
+                        });
+                      },
                     ),
                     recent(
                       title: 'Sarah Jenkins',
@@ -724,8 +733,9 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                         setState(() {
                           selectedMember = selectedMember == 1 ? null : 1;
                           selectedcashpayMember = null;
-                          selectedRecipientName =
-                          selectedMember == 1 ? 'Sarah' : null;
+                          selectedRecipientName = selectedMember == 1
+                              ? 'Sarah'
+                              : null;
                         });
                       },
                     ),
@@ -742,8 +752,9 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                         setState(() {
                           selectedMember = selectedMember == 3 ? null : 3;
                           selectedcashpayMember = null;
-                          selectedRecipientName =
-                          selectedMember == 3 ? 'Sarah' : null;
+                          selectedRecipientName = selectedMember == 3
+                              ? 'Sarah'
+                              : null;
                         });
                       },
                     ),
@@ -805,9 +816,13 @@ class _AddBatchtransferState extends State<AddBatchtransfer> {
                       ),
                       SizedBox(height: 12),
                       GestureDetector(
-                        onTap: (){
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=> AddMembers()));
-
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => AddMembers(),
+                            ),
+                          );
                         },
                         child: DottedBorder(
                           options: RoundedRectDottedBorderOptions(

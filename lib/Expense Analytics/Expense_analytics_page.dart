@@ -16,7 +16,6 @@ class ExpenseAnalyticsPage extends StatefulWidget {
 }
 
 class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
-
   final List<Color> colors = [
     Color(0xFF006D33),
     Color(0xFFCDBC00),
@@ -83,7 +82,7 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Container(
-                width: 220,
+                //width: 220,
                 height: 40,
                 child: Row(
                   children: [
@@ -100,23 +99,26 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                   ],
                 ),
               ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  GestureDetector(
-                    onTap: () {},
-                    child: const Icon(Icons.notifications, size: 20),
-                  ),
-                  const SizedBox(width: 14),
-                  GestureDetector(
-                    onTap: () {},
-                    child: const Icon(Icons.receipt_long, size: 20),
-                  ),
-                ],
-              ),
             ],
           ),
         ),
+        actionsPadding: EdgeInsetsGeometry.symmetric(horizontal: 20),
+        actions: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              GestureDetector(
+                onTap: () {},
+                child: const Icon(Icons.notifications, size: 20),
+              ),
+              const SizedBox(width: 14),
+              GestureDetector(
+                onTap: () {},
+                child: const Icon(Icons.receipt_long, size: 20),
+              ),
+            ],
+          ),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: selected,
@@ -130,9 +132,7 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
           if (index == 0) {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const CashpayDashboard(),
-              ),
+              MaterialPageRoute(builder: (context) => const CashpayDashboard()),
             );
           } else if (index == 1) {
             Navigator.push(
@@ -144,12 +144,9 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
           } else if (index == 2) {
             Navigator.push(
               context,
-              MaterialPageRoute(
-                builder: (context) => const SavingVault(),
-              ),
+              MaterialPageRoute(builder: (context) => const SavingVault()),
             );
           }
-
         },
         unselectedItemColor: Colors.black54,
 
@@ -169,7 +166,6 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
             label: 'savings',
             activeIcon: navicon(icon: Icons.savings, index: 1),
           ),
-
         ],
       ),
 
@@ -232,7 +228,7 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                 Text(
+                                Text(
                                   r'$4,250.00',
                                   style: GoogleFonts.hankenGrotesk(
                                     fontSize: 36,
@@ -354,11 +350,21 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                               color: Colors.transparent,
                               child: InkWell(
                                 onTap: () {
-                                  Navigator.push(context, MaterialPageRoute(builder: (context)=> const Analyticsdetailspage()));
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                          const Analyticsdetailspage(),
+                                    ),
+                                  );
                                 },
                                 customBorder: const CircleBorder(),
-                                splashColor: const Color(0xFF006D33).withValues(alpha: 0.2),
-                                highlightColor: const Color(0xFF006D33).withValues(alpha: 0.1),
+                                splashColor: const Color(
+                                  0xFF006D33,
+                                ).withValues(alpha: 0.2),
+                                highlightColor: const Color(
+                                  0xFF006D33,
+                                ).withValues(alpha: 0.1),
                                 child: IgnorePointer(
                                   child: SizedBox(
                                     width: 220,
@@ -459,9 +465,14 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                             ),
                           ),
                           GestureDetector(
-                            onTap: (){
-                              Navigator.push(context, MaterialPageRoute(builder: (context)=> const Transactionhistory()));
-
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const Transactionhistory(),
+                                ),
+                              );
                             },
                             child: Text(
                               'See All',
@@ -496,21 +507,23 @@ class _ExpenseAnalyticsPageState extends State<ExpenseAnalyticsPage> {
                               ),
                             ),
                             SizedBox(width: 4),
-                            Container(
-                              width: 34,
-                              height: 36,
-                              padding: EdgeInsets.only(
-                                left: 8,
-                                right: 8,
-                                top: 8,
-                                bottom: 16,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Color(0xFFF3F3F4),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Center(
-                                child: Icon(Icons.filter_list, size: 20),
+                            Flexible(
+                              child: Container(
+                                width: 32,
+                                height: 32,
+                                padding: EdgeInsets.only(
+                                  left: 5,
+                                  right: 5,
+                                  top: 8,
+                                  bottom: 16,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFF3F3F4),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Center(
+                                  child: Icon(Icons.filter_list, size: 20),
+                                ),
                               ),
                             ),
                           ],

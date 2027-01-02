@@ -121,11 +121,11 @@ class _CompleteMultipletransferState extends State<CompleteMultipletransfer> {
           CircleAvatar(
             backgroundColor: Color(0xFFFFFFFF),
             child: GestureDetector(
-              onTap: (){
+              onTap: () {
                 Navigator.pop(context);
-
               },
-                child: Icon(Icons.close)),
+              child: Icon(Icons.close),
+            ),
           ),
         ],
       ),
@@ -146,9 +146,8 @@ class _CompleteMultipletransferState extends State<CompleteMultipletransfer> {
                     child: Icon(Icons.check, size: 30),
                   ),
                 ),
-                SizedBox(height: 2,),
+                SizedBox(height: 2),
                 Container(
-
                   child: Column(
                     children: [
                       Container(
@@ -321,44 +320,46 @@ class _CompleteMultipletransferState extends State<CompleteMultipletransfer> {
                               ),
                             ),
                             SizedBox(width: 12),
-                            Container(
-                              width: 148,
-                              height: 72,
-                              padding: EdgeInsets.symmetric(
-                                vertical: 10,
-                                horizontal: 10,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(color: Color(0xFF8F8F8F)),
-                              ),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    'Platform Fee',
-                                    style: GoogleFonts.hankenGrotesk(
-                                      color: Color(0xFFA3A3A3),
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        Icons.verified_outlined,
-                                        color: Color(0xFF00D66B),
+                            Expanded(
+                              child: Container(
+                                width: 148,
+                                height: 72,
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 10,
+                                  horizontal: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: Color(0xFF8F8F8F)),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      'Platform Fee',
+                                      style: GoogleFonts.hankenGrotesk(
+                                        color: Color(0xFFA3A3A3),
+                                        fontSize: 11,
                                       ),
-                                      Expanded(
-                                        child: Text(
-                                          '\$0.00 (Zero Fee)',
-                                          style: GoogleFonts.hankenGrotesk(
-                                            color: Color(0xFF00D66B),
-                                            fontSize: 12,
+                                    ),
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          Icons.verified_outlined,
+                                          color: Color(0xFF00D66B),
+                                        ),
+                                        Expanded(
+                                          child: Text(
+                                            '\$0.00 (Zero Fee)',
+                                            style: GoogleFonts.hankenGrotesk(
+                                              color: Color(0xFF00D66B),
+                                              fontSize: 12,
+                                            ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
@@ -499,10 +500,16 @@ class _CompleteMultipletransferState extends State<CompleteMultipletransfer> {
                           ),
                         ],
                       ),
-                      SizedBox(height: 12,),
+                      SizedBox(height: 12),
                       ElevatedButton.icon(
                         onPressed: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context)=> const Cashpaytransferdashboard()));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) =>
+                                  const Cashpaytransferdashboard(),
+                            ),
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           fixedSize: const Size(348, 60),
@@ -526,10 +533,10 @@ class _CompleteMultipletransferState extends State<CompleteMultipletransfer> {
                           ),
                         ),
                       ),
-                      SizedBox(height: 12,),
+                      SizedBox(height: 12),
                       TextButton.icon(
                         onPressed: () {},
-                        icon: Icon(Icons.lock,color: Color(0xFF006D33),),
+                        icon: Icon(Icons.lock, color: Color(0xFF006D33)),
                         label: Text(
                           '256-bit Encrypted • FDIC-Insured Partner Bank',
                           style: GoogleFonts.hankenGrotesk(
