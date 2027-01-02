@@ -29,10 +29,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
           onPressed: () {
             Navigator.pop(context);
           },
-          icon: const Icon(
-            Icons.arrow_back,
-            color: Color(0xFF1A1C1C),
-          ),
+          icon: const Icon(Icons.arrow_back, color: Color(0xFF1A1C1C)),
         ),
 
         title: FittedBox(
@@ -55,10 +52,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
               const SizedBox(width: 8),
 
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 4,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFEEEEEE),
                   borderRadius: BorderRadius.circular(12),
@@ -351,12 +345,17 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                 ),
               ),
               SizedBox(height: 24),
-              Row( 
+              Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   GestureDetector(
-                    onTap: (){
-                      Navigator.push(context, MaterialPageRoute(builder: (context)=>const CreateSusuaccount()));
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const CreateSusuaccount(),
+                        ),
+                      );
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 7.5),
@@ -374,7 +373,9 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                                   borderRadius: BorderRadius.circular(8),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: Colors.black.withValues(alpha: 0.15),
+                                      color: Colors.black.withValues(
+                                        alpha: 0.15,
+                                      ),
                                       blurRadius: 8,
                                       spreadRadius: 1,
                                       offset: const Offset(0, 4),
@@ -433,8 +434,13 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: (){
-                      Navigator.push(context, MaterialPageRoute(builder: (context)=> const SusucontributionPage()));
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const SusucontributionPage(),
+                        ),
+                      );
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 7.5),
@@ -477,8 +483,13 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: (){
-                      Navigator.push(context, MaterialPageRoute(builder: (context)=>SusurotationPage()));
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => SusurotationPage(),
+                        ),
+                      );
                     },
                     child: Container(
                       padding: EdgeInsets.symmetric(horizontal: 7.5),
@@ -983,47 +994,44 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                           ],
                         ),
                         Icon(Icons.sync, color: Color(0xFF006D33)),
-                        TextButton(
-                          onPressed: () {},
-                          style: TextButton.styleFrom(
-                            backgroundColor: Color(0xFF7EDDBF),
-
+                        Expanded(
+                          child: Container(
                             padding: EdgeInsets.symmetric(
                               horizontal: 10,
-                              vertical: 3,
+                              vertical: 4,
                             ),
-                            shape: RoundedRectangleBorder(
+                            decoration: BoxDecoration(
+                              color: Color(0xFF7EDDBF),
                               borderRadius: BorderRadius.circular(12),
                             ),
-                          ),
-
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                width: 16,
-                                height: 16,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Color(0xFF005627),
-                                ),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.check,
-                                    color: Color(0xFFFFFFFF),
-                                    size: 15,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  width: 16,
+                                  height: 16,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xFF005627),
+                                  ),
+                                  child: Center(
+                                    child: Icon(
+                                      Icons.check,
+                                      color: Color(0xFFFFFFFF),
+                                      size: 15,
+                                    ),
                                   ),
                                 ),
-                              ),
-                              SizedBox(width: 10),
-                              Text(
-                                'Hand\nPaid',
-                                style: GoogleFonts.jetBrainsMono(
-                                  color: Color(0xFF1F1C00),
-                                  fontSize: 11,
+                                //SizedBox(width: 8),
+                                Text(
+                                  'Hand\nPaid',
+                                  style: GoogleFonts.jetBrainsMono(
+                                    color: Color(0xFF1F1C00),
+                                    fontSize: 11,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -1037,7 +1045,6 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                       decoration: BoxDecoration(
                         color: Color(0xFFF3F3F4),
                         borderRadius: BorderRadius.circular(4),
-
                       ),
                       child: IntrinsicHeight(
                         child: Row(
@@ -1145,8 +1152,8 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                           ],
                         ),
                         //Icon(Icons.sync, color: Color(0xFF006D33)),
-                        TextButton(
-                          onPressed: () {},
+                        /* TextButton(
+                          onPressed: null,
                           style: TextButton.styleFrom(
                             backgroundColor: Color(0xFFFAE500),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -1160,7 +1167,19 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                             ),
                           ),
 
+
+                        ),*/
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFFAE500),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
                           child: Text(
+                            maxLines: 1,
                             'ESCROW',
                             style: GoogleFonts.jetBrainsMono(
                               color: Color(0xFF1F1C00),
@@ -1168,11 +1187,13 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                             ),
                           ),
                         ),
-                        IconButton(
-                          onPressed: () {},
-                          icon: Icon(
-                            Icons.arrow_forward,
-                            color: Color(0xFF006D33),
+                        Expanded(
+                          child: IconButton(
+                            onPressed: () {},
+                            icon: Icon(
+                              Icons.arrow_forward,
+                              color: Color(0xFF006D33),
+                            ),
                           ),
                         ),
                       ],
@@ -1403,7 +1424,7 @@ class _SusuhubHomepageState extends State<SusuhubHomepage> {
                     ),
                   ),
                 ),
-              )
+              ),
             ],
           ),
         ),
